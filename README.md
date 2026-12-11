@@ -1,21 +1,49 @@
-# Next.js template
+# Open Learning
 
-This is a Next.js template with shadcn/ui.
+Organizador pessoal de estudos: trilhas divididas em módulos, módulos divididos em aulas. O conteúdo da aula é escrito no editor [Tiptap](https://tiptap.dev/docs) e aceita texto formatado, vídeos do YouTube, exemplos de código com realce e links.
 
-## Adding components
+Stack: Next.js 16 (App Router), Neon Postgres com Drizzle ORM, Neon Auth (Managed Better Auth), Tailwind 4 e componentes shadcn/Base UI.
 
-To add components to your app, run the following command:
+## Configuração
+
+1. Copie `.env.example` para `.env.local` e preencha:
+   - `DATABASE_URL`: connection string do projeto Neon.
+   - `NEON_AUTH_BASE_URL`: Auth URL em **Settings > Better Auth > Project Info** no console do Neon.
+   - `NEON_AUTH_COOKIE_SECRET`: gere com `openssl rand -base64 32`.
+2. Instale as dependências e aplique as migrações:
 
 ```bash
-npx shadcn@latest add button
+npm install
 ```
 
-This will place the ui components in the `components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+npm run db:migrate
 ```
+
+3. Rode o app em http://localhost:3000 e crie sua conta pelo link **Criar conta** na tela de login:
+
+```bash
+npm run dev
+```
+
+## Scripts
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm test` | Testes unitários (Vitest) |
+| `npm run lint` / `npm run typecheck` | ESLint e TypeScript |
+| `npm run db:generate` | Gera migração a partir de `lib/db/schema.ts` |
+| `npm run db:migrate` | Aplica as migrações em `drizzle/` |
+
+## Estrutura
+
+- `app/login`: login e criação de conta.
+- `app/(app)/page.tsx`: Minhas trilhas.
+- `app/(app)/trilhas/[trailId]`: página da trilha, com barra lateral de módulos e aulas.
+- `app/(app)/trilhas/[trailId]/aulas/[lessonId]`: leitura da aula e, em `/editar`, o editor.
+- `lib/trails`: validação, consultas ao banco e server actions de trilhas, módulos e aulas. Toda consulta filtra pelo dono da trilha.
+- `lib/lessons`: regras do documento da aula (índice de títulos, validação de URLs).
+- `components/lessons`: configuração do Tiptap, editor, barra de ferramentas e visualizador.
+
+O tema claro/escuro segue o sistema; o botão no cabeçalho ou a tecla `d` alterna.
