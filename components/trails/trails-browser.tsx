@@ -18,7 +18,7 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
   if (trails.length === 0) {
     return (
       <section className="flex flex-col items-start gap-4 border-t px-6 py-16 sm:px-10">
-        <span className="grid size-12 -rotate-6 place-items-center border-2 border-[#121212] bg-[#f2845c] text-[#121212]">
+        <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-pencil text-ink">
           <RouteIcon />
         </span>
         <h2 className="font-heading text-2xl font-medium tracking-tight">

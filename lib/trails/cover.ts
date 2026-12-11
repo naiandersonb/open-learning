@@ -1,8 +1,8 @@
 const COVER_VARIANTS = [
-  "coral",
-  "mint",
-  "sky",
-  "pink",
+  "slate",
+  "teal",
+  "seafoam",
+  "mist",
   "pencil",
   "ink",
 ] as const

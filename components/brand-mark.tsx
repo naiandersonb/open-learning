@@ -12,7 +12,7 @@ export function BrandMark() {
           y="6"
           width="18"
           height="15"
-          fill="#f2845c"
+          className="fill-pencil"
           stroke="currentColor"
           strokeWidth="2"
           transform="rotate(-8 12 13)"
