@@ -11,8 +11,8 @@ export default async function MyTrailsPage() {
   const trails = await listTrailSummaries(user.id)
 
   return (
-    <main className="flex-1">
-      <div className="mx-auto max-w-frame border-x">
+    <main className="flex flex-1 flex-col">
+      <div className="mx-auto w-full max-w-frame flex-1 border-x">
         <header className="grid gap-4 px-6 pt-14 pb-10 sm:px-10">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {trails.length === 1 ? "1 trilha" : `${trails.length} trilhas`}
