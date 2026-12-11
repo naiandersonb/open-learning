@@ -12,7 +12,7 @@ export default async function MyTrailsPage() {
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-screen-xl border-x">
+      <div className="mx-auto max-w-frame border-x">
         <header className="grid gap-4 px-6 pt-14 pb-10 sm:px-10">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {trails.length === 1 ? "1 trilha" : `${trails.length} trilhas`}
