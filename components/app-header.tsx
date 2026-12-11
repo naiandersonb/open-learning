@@ -8,7 +8,7 @@ import type { CurrentUser } from "@/lib/auth/session"
 export function AppHeader({ user }: { user: CurrentUser }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="mx-auto flex h-16 max-w-screen-2xl items-center gap-6 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-frame items-center gap-6 px-4 sm:px-6">
         <BrandMark />
         <nav
           aria-label="Principal"

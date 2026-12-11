@@ -22,7 +22,7 @@ export function CourseShell({
     setMobileOpenedAt(open ? pathname : null)
 
   return (
-    <div className="relative flex flex-1">
+    <div className="relative mx-auto flex w-full max-w-frame flex-1 lg:border-x">
       <aside
         id="course-sidebar"
         className={cn(
