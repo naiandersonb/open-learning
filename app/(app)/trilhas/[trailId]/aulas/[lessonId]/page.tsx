@@ -67,7 +67,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </div>
           ) : (
             <section className="flex flex-col items-start gap-4 px-6 py-14 sm:px-10">
-              <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-pink text-ink">
+              <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-seafoam text-ink">
                 <FilePenLineIcon aria-hidden />
               </span>
               <h2 className="font-heading text-2xl font-medium tracking-tight">

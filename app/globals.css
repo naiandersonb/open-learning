@@ -4,17 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Paleta da marca: cores fixas, iguais no claro e no escuro. */
+/* Paleta da marca, tirada da ilustração do mergulhador com o tubarão: cores fixas, iguais no claro e no escuro. */
 @theme {
-    --color-ink: #121212;
-    --color-paper: #fdfdfc;
-    --color-coral: #f2845c;
-    --color-mint: #3ec28f;
-    --color-sky: #8fc4ee;
-    --color-blush: #fde3ec;
-    --color-pink: #f9c6d8;
-    --color-pencil: #f4c552;
-    --color-slate: #4d6f87;
+    --color-ink: #052a2d;
+    --color-paper: #fcfdfc;
+    --color-slate: #2c5154;
+    --color-teal: #679798;
+    --color-seafoam: #b6d5d3;
+    --color-mist: #9cb5b1;
+    --color-pencil: #f8d577;
 }
 
 :root {
@@ -28,25 +26,25 @@
     --primary-foreground: var(--color-paper);
     --secondary: var(--muted);
     --secondary-foreground: var(--foreground);
-    --muted: #efeeea;
-    --muted-foreground: #63635e;
-    --soft-foreground: #8a8a84;
-    --accent: #f5f4f1;
+    --muted: #ebf2f1;
+    --muted-foreground: #4a6560;
+    --soft-foreground: #7f918e;
+    --accent: #f3f7f6;
     --accent-foreground: var(--foreground);
     --destructive: #c2372b;
-    --border: #dad9d6;
+    --border: #d3e0de;
     --input: var(--border);
     --ring: var(--color-slate);
-    --progress: var(--color-coral);
-    --link-underline: var(--progress);
-    --state-done: var(--color-mint);
+    --progress: var(--color-pencil);
+    --link-underline: var(--color-teal);
+    --state-done: var(--color-teal);
     --state-doing: var(--color-pencil);
     --on-state: var(--color-ink);
-    --chart-1: var(--color-coral);
-    --chart-2: var(--color-mint);
-    --chart-3: var(--color-sky);
-    --chart-4: var(--color-pencil);
-    --chart-5: var(--color-pink);
+    --chart-1: var(--color-pencil);
+    --chart-2: var(--color-teal);
+    --chart-3: var(--color-seafoam);
+    --chart-4: var(--color-slate);
+    --chart-5: var(--color-mist);
     --radius: 0rem;
     --sidebar: var(--background);
     --sidebar-foreground: var(--foreground);
@@ -56,21 +54,21 @@
     --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
-    --code-background: #181816;
-    --code-foreground: #ededea;
-    --code-muted: #a3a29c;
-    --code-keyword: var(--color-pink);
-    --code-string: var(--color-mint);
-    --code-number: var(--color-pencil);
-    --code-title: var(--color-sky);
-    --callout: var(--color-blush);
+    --code-background: #0a2224;
+    --code-foreground: #e6efee;
+    --code-muted: #9cb5b1;
+    --code-keyword: var(--color-pencil);
+    --code-string: var(--color-seafoam);
+    --code-number: var(--color-teal);
+    --code-title: var(--color-mist);
+    --callout: var(--color-seafoam);
     --callout-foreground: var(--foreground);
 }
 
 .dark {
-    --background: #0f0f0e;
-    --foreground: #ededea;
-    --card: #181816;
+    --background: #041d1f;
+    --foreground: #e6efee;
+    --card: #0a2224;
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
@@ -78,15 +76,15 @@
     --primary-foreground: var(--color-ink);
     --secondary: var(--muted);
     --secondary-foreground: var(--foreground);
-    --muted: #232320;
-    --muted-foreground: #a3a29c;
-    --soft-foreground: #77766f;
-    --accent: #1d1d1b;
+    --muted: #123234;
+    --muted-foreground: #9cb5b1;
+    --soft-foreground: #61817c;
+    --accent: #0e2a2c;
     --accent-foreground: var(--foreground);
     --destructive: #ff8a7a;
-    --border: #2e2d2a;
+    --border: #1f3f41;
     --input: var(--border);
-    --ring: var(--color-sky);
+    --ring: var(--color-seafoam);
     --sidebar: var(--background);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
@@ -96,7 +94,7 @@
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
     --code-background: var(--card);
-    --callout: #2a1f24;
+    --callout: #163a3c;
     --callout-foreground: var(--foreground);
 }
 
@@ -176,12 +174,12 @@
     opacity: 0.16;
   }
 
-  &[data-variant="coral"] { --cover: var(--color-coral); --cover-plate: var(--color-blush); --cover-dots: var(--color-ink); }
-  &[data-variant="mint"] { --cover: var(--color-mint); --cover-plate: var(--color-pencil); --cover-dots: var(--color-ink); }
-  &[data-variant="sky"] { --cover: var(--color-sky); --cover-plate: var(--color-paper); --cover-dots: var(--color-ink); }
-  &[data-variant="pink"] { --cover: var(--color-pink); --cover-plate: var(--color-coral); --cover-dots: var(--color-ink); }
-  &[data-variant="pencil"] { --cover: var(--color-pencil); --cover-plate: var(--color-sky); --cover-dots: var(--color-ink); }
-  &[data-variant="ink"] { --cover: var(--color-ink); --cover-plate: var(--color-coral); --cover-dots: var(--color-paper); }
+  &[data-variant="teal"] { --cover: var(--color-teal); --cover-plate: var(--color-pencil); --cover-dots: var(--color-ink); }
+  &[data-variant="seafoam"] { --cover: var(--color-seafoam); --cover-plate: var(--color-paper); --cover-dots: var(--color-ink); }
+  &[data-variant="mist"] { --cover: var(--color-mist); --cover-plate: var(--color-pencil); --cover-dots: var(--color-ink); }
+  &[data-variant="slate"] { --cover: var(--color-slate); --cover-plate: var(--color-seafoam); --cover-dots: var(--color-paper); }
+  &[data-variant="pencil"] { --cover: var(--color-pencil); --cover-plate: var(--color-seafoam); --cover-dots: var(--color-ink); }
+  &[data-variant="ink"] { --cover: var(--color-ink); --cover-plate: var(--color-pencil); --cover-dots: var(--color-paper); }
 }
 
 .trail-cover-plate {

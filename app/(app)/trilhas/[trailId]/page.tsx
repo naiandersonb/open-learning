@@ -48,7 +48,7 @@ export default async function TrailPage({
 
       {outline.modules.length === 0 ? (
         <section className="flex flex-col items-start gap-4 border-b px-6 py-14 sm:px-10">
-          <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-sky text-ink">
+          <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-seafoam text-ink">
             <LayersIcon />
           </span>
           <h2 className="font-heading text-2xl font-medium tracking-tight">
@@ -112,7 +112,7 @@ export default async function TrailPage({
   )
 }
 
-const MODULE_TILES = ["bg-sky", "bg-coral", "bg-pencil", "bg-pink"] as const
+const MODULE_TILES = ["bg-seafoam", "bg-teal", "bg-pencil", "bg-mist"] as const
 
 function LessonStateChip({ completed }: { completed: boolean }) {
   return completed ? (
