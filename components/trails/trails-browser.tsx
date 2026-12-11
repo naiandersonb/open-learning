@@ -35,7 +35,7 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
 
   return (
     <section className="grid overflow-hidden">
-      <div className="flex flex-col-reverse gap-3 border-t px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+      <div className="flex flex-col-reverse gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10">
         <NewTrailButton />
         <label className="relative flex items-center sm:w-80">
           <SearchIcon
@@ -53,7 +53,7 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
         </label>
       </div>
       {visibleTrails.length > 0 ? (
-        <ul className="-mr-px grid border-t sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="-mr-px grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visibleTrails.map((trail) => (
             <li key={trail.id} className="flex border-r border-b">
               <TrailCard trail={trail} />
