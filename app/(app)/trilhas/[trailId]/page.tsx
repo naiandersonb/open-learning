@@ -48,7 +48,7 @@ export default async function TrailPage({
 
       {outline.modules.length === 0 ? (
         <section className="flex flex-col items-start gap-4 border-b px-6 py-14 sm:px-10">
-          <span className="grid size-12 -rotate-6 place-items-center border-2 border-[#121212] bg-[#8fc4ee] text-[#121212]">
+          <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-sky text-ink">
             <LayersIcon />
           </span>
           <h2 className="font-heading text-2xl font-medium tracking-tight">
@@ -67,7 +67,7 @@ export default async function TrailPage({
               <div className="flex items-center gap-4 border-b bg-accent px-6 py-5 sm:px-10">
                 <span
                   aria-hidden
-                  className={`grid size-9 shrink-0 -rotate-6 place-items-center border-2 border-[#121212] font-mono text-sm text-[#121212] ${MODULE_TILES[index % MODULE_TILES.length]}`}
+                  className={`grid size-9 shrink-0 -rotate-6 place-items-center border-2 border-ink font-mono text-sm text-ink ${MODULE_TILES[index % MODULE_TILES.length]}`}
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -112,12 +112,7 @@ export default async function TrailPage({
   )
 }
 
-const MODULE_TILES = [
-  "bg-[#8fc4ee]",
-  "bg-[#f2845c]",
-  "bg-[#f4c552]",
-  "bg-[#f9c6d8]",
-] as const
+const MODULE_TILES = ["bg-sky", "bg-coral", "bg-pencil", "bg-pink"] as const
 
 function LessonStateChip({ completed }: { completed: boolean }) {
   return completed ? (

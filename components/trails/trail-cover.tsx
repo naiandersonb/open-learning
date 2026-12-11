@@ -21,8 +21,8 @@ export function TrailCover({
         className
       )}
     >
-      <span className="trail-cover-plate grid h-1/2 min-h-20 w-2/5 min-w-28 -rotate-6 place-items-center border-2 border-[#121212]">
-        <span className="rotate-6 font-mono text-4xl font-medium text-[#121212]">
+      <span className="trail-cover-plate grid h-1/2 min-h-20 w-2/5 min-w-28 -rotate-6 place-items-center border-2 border-ink">
+        <span className="rotate-6 font-mono text-4xl font-medium text-ink">
           {monogram}
         </span>
       </span>

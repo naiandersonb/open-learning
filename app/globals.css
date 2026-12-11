@@ -4,88 +4,100 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Paleta da marca: cores fixas, iguais no claro e no escuro. */
+@theme {
+    --color-ink: #121212;
+    --color-paper: #fdfdfc;
+    --color-coral: #f2845c;
+    --color-mint: #3ec28f;
+    --color-sky: #8fc4ee;
+    --color-blush: #fde3ec;
+    --color-pink: #f9c6d8;
+    --color-pencil: #f4c552;
+    --color-slate: #4d6f87;
+}
+
 :root {
-    --background: #fdfdfc;
-    --foreground: #121212;
+    --background: var(--color-paper);
+    --foreground: var(--color-ink);
     --card: #ffffff;
-    --card-foreground: #121212;
-    --popover: #ffffff;
-    --popover-foreground: #121212;
-    --primary: #121212;
-    --primary-foreground: #fdfdfc;
-    --secondary: #efeeea;
-    --secondary-foreground: #121212;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: var(--color-ink);
+    --primary-foreground: var(--color-paper);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
     --muted: #efeeea;
     --muted-foreground: #63635e;
     --soft-foreground: #8a8a84;
     --accent: #f5f4f1;
-    --accent-foreground: #121212;
+    --accent-foreground: var(--foreground);
     --destructive: #c2372b;
     --border: #dad9d6;
-    --input: #dad9d6;
-    --ring: #4d6f87;
-    --progress: #f2845c;
-    --link-underline: #f2845c;
-    --state-done: #3ec28f;
-    --state-doing: #f4c552;
-    --on-state: #121212;
-    --chart-1: #f2845c;
-    --chart-2: #3ec28f;
-    --chart-3: #8fc4ee;
-    --chart-4: #f4c552;
-    --chart-5: #f9c6d8;
+    --input: var(--border);
+    --ring: var(--color-slate);
+    --progress: var(--color-coral);
+    --link-underline: var(--progress);
+    --state-done: var(--color-mint);
+    --state-doing: var(--color-pencil);
+    --on-state: var(--color-ink);
+    --chart-1: var(--color-coral);
+    --chart-2: var(--color-mint);
+    --chart-3: var(--color-sky);
+    --chart-4: var(--color-pencil);
+    --chart-5: var(--color-pink);
     --radius: 0rem;
-    --sidebar: #fdfdfc;
-    --sidebar-foreground: #121212;
-    --sidebar-primary: #121212;
-    --sidebar-primary-foreground: #fdfdfc;
-    --sidebar-accent: #f5f4f1;
-    --sidebar-accent-foreground: #121212;
-    --sidebar-border: #dad9d6;
-    --sidebar-ring: #4d6f87;
+    --sidebar: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
     --code-background: #181816;
     --code-foreground: #ededea;
     --code-muted: #a3a29c;
-    --code-keyword: #f9c6d8;
-    --code-string: #3ec28f;
-    --code-number: #f4c552;
-    --code-title: #8fc4ee;
-    --callout: #fde3ec;
-    --callout-foreground: #121212;
-    --halftone: #121212;
+    --code-keyword: var(--color-pink);
+    --code-string: var(--color-mint);
+    --code-number: var(--color-pencil);
+    --code-title: var(--color-sky);
+    --callout: var(--color-blush);
+    --callout-foreground: var(--foreground);
 }
 
 .dark {
     --background: #0f0f0e;
     --foreground: #ededea;
     --card: #181816;
-    --card-foreground: #ededea;
-    --popover: #181816;
-    --popover-foreground: #ededea;
-    --primary: #fdfdfc;
-    --primary-foreground: #121212;
-    --secondary: #232320;
-    --secondary-foreground: #ededea;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: var(--color-paper);
+    --primary-foreground: var(--color-ink);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
     --muted: #232320;
     --muted-foreground: #a3a29c;
     --soft-foreground: #77766f;
     --accent: #1d1d1b;
-    --accent-foreground: #ededea;
+    --accent-foreground: var(--foreground);
     --destructive: #ff8a7a;
     --border: #2e2d2a;
-    --input: #2e2d2a;
-    --ring: #8fc4ee;
-    --sidebar: #0f0f0e;
-    --sidebar-foreground: #ededea;
-    --sidebar-primary: #fdfdfc;
-    --sidebar-primary-foreground: #121212;
-    --sidebar-accent: #1d1d1b;
-    --sidebar-accent-foreground: #ededea;
-    --sidebar-border: #2e2d2a;
-    --sidebar-ring: #8fc4ee;
-    --code-background: #181816;
+    --input: var(--border);
+    --ring: var(--color-sky);
+    --sidebar: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --code-background: var(--card);
     --callout: #2a1f24;
-    --callout-foreground: #ededea;
+    --callout-foreground: var(--foreground);
 }
 
 @theme inline {
@@ -164,12 +176,12 @@
     opacity: 0.16;
   }
 
-  &[data-variant="coral"] { --cover: #f2845c; --cover-plate: #fde3ec; --cover-dots: #121212; }
-  &[data-variant="mint"] { --cover: #3ec28f; --cover-plate: #f4c552; --cover-dots: #121212; }
-  &[data-variant="sky"] { --cover: #8fc4ee; --cover-plate: #fdfdfc; --cover-dots: #121212; }
-  &[data-variant="pink"] { --cover: #f9c6d8; --cover-plate: #f2845c; --cover-dots: #121212; }
-  &[data-variant="pencil"] { --cover: #f4c552; --cover-plate: #8fc4ee; --cover-dots: #121212; }
-  &[data-variant="ink"] { --cover: #121212; --cover-plate: #f2845c; --cover-dots: #fdfdfc; }
+  &[data-variant="coral"] { --cover: var(--color-coral); --cover-plate: var(--color-blush); --cover-dots: var(--color-ink); }
+  &[data-variant="mint"] { --cover: var(--color-mint); --cover-plate: var(--color-pencil); --cover-dots: var(--color-ink); }
+  &[data-variant="sky"] { --cover: var(--color-sky); --cover-plate: var(--color-paper); --cover-dots: var(--color-ink); }
+  &[data-variant="pink"] { --cover: var(--color-pink); --cover-plate: var(--color-coral); --cover-dots: var(--color-ink); }
+  &[data-variant="pencil"] { --cover: var(--color-pencil); --cover-plate: var(--color-sky); --cover-dots: var(--color-ink); }
+  &[data-variant="ink"] { --cover: var(--color-ink); --cover-plate: var(--color-coral); --cover-dots: var(--color-paper); }
 }
 
 .trail-cover-plate {
@@ -236,7 +248,7 @@
 }
 
 .code-block-header {
-  @apply flex items-center justify-between bg-[#121212] py-1 pr-1 pl-3 text-(--code-muted);
+  @apply flex items-center justify-between bg-[var(--color-ink)] py-1 pr-1 pl-3 text-(--code-muted);
 
   & button {
     @apply text-(--code-muted) hover:bg-white/10 hover:text-(--code-foreground);
