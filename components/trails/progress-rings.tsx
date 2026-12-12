@@ -12,51 +12,56 @@ import { cn } from "@/lib/utils"
 const PENDING_OPACITY = 0.16
 const EDGE_ROUGHNESS = 4.3
 
-const VARIANTS = {
-  card: { size: 176, core: 66, gap: 5, fontSize: 16, start: 0 },
-  header: { size: 356, core: 112, gap: 6, fontSize: 34, start: 90 },
-}
+const SIZE = 356
+const CORE_RADIUS = 112
+const RING_GAP = 6
+const FONT_SIZE = 34
+const CENTER = { x: SIZE, y: 0 }
+const START_ANGLE = 90
 
 /**
  * Um anel por módulo, do miolo para fora, e um trecho por aula, pintados com o
- * `--primary` do contexto. `card` sai do canto superior esquerdo e `header`, do direito.
+ * `--primary` do contexto. Sai do canto superior direito.
  */
 export function ProgressRings({
   modules,
-  variant,
   className,
 }: {
   modules: (ModuleLessons & { id?: string })[]
-  variant: keyof typeof VARIANTS
   className?: string
 }) {
   const filterId = useId()
-  const { size, core, gap, fontSize, start } = VARIANTS[variant]
-  const center = { x: variant === "header" ? size : 0, y: 0 }
   const progress = outlineProgress({ modules })
   const started = progress.completed > 0
   const next = started ? nextLesson(modules) : null
-  const bands = ringBands(modules, { size, core, gap })
-  const roughness = Math.min(EDGE_ROUGHNESS, (bands[0]?.width ?? core) * 0.4)
+  const bands = ringBands(modules, {
+    size: SIZE,
+    core: CORE_RADIUS,
+    gap: RING_GAP,
+  })
+  const roughness = Math.min(
+    EDGE_ROUGHNESS,
+    (bands[0]?.width ?? CORE_RADIUS) * 0.4
+  )
   const filter = `url(#${filterId})`
 
   // Centro de massa do quarto de círculo: é onde o número parece centralizado.
-  const labelOffset = (4 * core) / (3 * Math.PI)
+  const labelOffset = (4 * CORE_RADIUS) / (3 * Math.PI)
 
   return (
     <svg
       role="img"
       aria-label={progressLabel(progress)}
-      viewBox={`0 0 ${size} ${size}`}
+      viewBox={`0 0 ${SIZE} ${SIZE}`}
       className={cn("block", className)}
     >
       <filter
         id={filterId}
         filterUnits="userSpaceOnUse"
-        x={-size * 0.05}
-        y={-size * 0.05}
-        width={size * 1.1}
-        height={size * 1.1}
+        x={-SIZE * 0.05}
+        y={-SIZE * 0.05}
+        width={SIZE * 1.1}
+        height={SIZE * 1.1}
       >
         <feTurbulence
           type="fractalNoise"
@@ -72,9 +77,9 @@ export function ProgressRings({
         />
       </filter>
       <circle
-        cx={center.x}
-        cy={center.y}
-        r={core}
+        cx={CENTER.x}
+        cy={CENTER.y}
+        r={CORE_RADIUS}
         filter={filter}
         opacity={started ? 1 : PENDING_OPACITY}
         className="fill-primary"
@@ -84,11 +89,11 @@ export function ProgressRings({
         const segments = ringSegments({
           lessons: module.lessons,
           next,
-          center,
+          center: CENTER,
           radius,
-          start,
+          start: START_ANGLE,
           sweep: 90,
-          gap,
+          gap: RING_GAP,
         })
         const nextSegment = segments.find((segment) => segment.isNext)
         return (
@@ -119,10 +124,10 @@ export function ProgressRings({
         )
       })}
       <text
-        x={center.x === 0 ? labelOffset : size - labelOffset}
-        y={labelOffset + fontSize * 0.35}
+        x={SIZE - labelOffset}
+        y={labelOffset + FONT_SIZE * 0.35}
         textAnchor="middle"
-        fontSize={fontSize}
+        fontSize={FONT_SIZE}
         className={cn(
           "font-semibold",
           started ? "fill-primary-foreground" : "fill-foreground"

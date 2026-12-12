@@ -92,6 +92,7 @@
 [data-trail-color="pink"] { --primary: var(--color-pink-600); --primary-foreground: var(--color-white); }
 
 @theme inline {
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     --font-sans: var(--font-sans);
     --font-heading: var(--font-sans);
     --container-frame: 81rem;

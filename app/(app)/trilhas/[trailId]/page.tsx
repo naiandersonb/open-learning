@@ -51,7 +51,6 @@ export default async function TrailPage({
         </div>
         <ProgressRings
           modules={outline.modules}
-          variant="header"
           className="-mt-1 -mr-1 ml-auto w-89 max-w-full self-end"
         />
         <ModuleHoverHighlight moduleIds={outline.modules.map(({ id }) => id)} />
