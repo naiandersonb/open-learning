@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { activeLessonId, adjacentLessons, flattenLessons } from "./navigation"
+import {
+  activeLessonId,
+  adjacentLessons,
+  flattenLessons,
+  nextLesson,
+} from "./navigation"
 import type { TrailOutline } from "./repository"
 
 const outline: TrailOutline = {
@@ -62,5 +67,18 @@ describe("activeLessonId", () => {
     expect(activeLessonId("/trilhas/t1/aulas/abc")).toBe("abc")
     expect(activeLessonId("/trilhas/t1/aulas/abc/editar")).toBe("abc")
     expect(activeLessonId("/trilhas/t1")).toBeNull()
+  })
+})
+
+describe("nextLesson", () => {
+  it("devolve a primeira aula pendente na ordem da trilha", () => {
+    expect(nextLesson(outline.modules)).toMatchObject({ id: "b" })
+  })
+
+  it("devolve null com tudo concluído ou sem aulas", () => {
+    expect(
+      nextLesson([{ lessons: [{ completed: true }] }, { lessons: [] }])
+    ).toBeNull()
+    expect(nextLesson([])).toBeNull()
   })
 })

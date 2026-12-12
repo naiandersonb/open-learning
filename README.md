@@ -49,8 +49,10 @@ npm run dev
 ## Design system
 
 - **Cores:** os tokens ficam em `app/globals.css`, em escala de cinza, no padrão do shadcn. Vermelho só aparece em erro e exclusão.
-- **Cor da trilha:** escolhida ao criar ou editar a trilha, entre as 12 de `lib/trails/colors.ts`. O atributo `data-trail-color` troca `--primary` dentro do elemento, então use `bg-primary` e `text-primary-foreground` para o que deve seguir a trilha. Para incluir uma cor, adicione em `lib/trails/colors.ts` e em `app/globals.css`.
+- **Cor da trilha:** escolhida ao criar ou editar a trilha, entre as 12 de `lib/trails/colors.ts`. O atributo `data-trail-color` troca `--primary` dentro do elemento, então use `bg-primary` e `text-primary-foreground` para o que deve seguir a trilha. Em texto colorido, use `text-primary-text`, que mantém o contraste. Para incluir uma cor, adicione em `lib/trails/colors.ts` e em `app/globals.css`.
 - **Formas:** botões, campos e avatares são arredondados; cards, diálogos e menus têm canto reto.
-- **Anéis:** `components/rings.tsx` pinta `public/rings.svg` com o `--primary` do contexto.
+- **Anéis de progresso:** `components/trails/progress-rings.tsx` desenha um anel por módulo e um trecho por aula, no card e no cabeçalho da trilha. Módulos com muitas aulas agrupam aulas no mesmo trecho; a conta fica em `lib/trails/ring-geometry.ts`.
+- **Anéis decorativos:** `components/rings.tsx` pinta `public/rings.svg` com o `--primary` do contexto, no login e na lista vazia.
+- **Última trilha vista:** a capa da home lê o cookie `ultima-trilha`, gravado ao abrir uma trilha. Vale por navegador; sem ele, aparece a trilha atualizada por último.
 
 O tema claro/escuro segue o sistema; o botão no cabeçalho ou a tecla `d` alterna.

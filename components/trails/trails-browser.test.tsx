@@ -24,10 +24,11 @@ const trail = (
   title,
   description,
   color: "sky",
-  moduleCount: 2,
-  lessonCount: 4,
-  completedLessonCount,
-  updatedAt: new Date("2026-12-01T12:00:00Z"),
+  modules: [0, 2].map((firstLesson) => ({
+    lessons: [firstLesson, firstLesson + 1].map((lesson) => ({
+      completed: lesson < completedLessonCount,
+    })),
+  })),
 })
 
 describe("TrailsBrowser", () => {
@@ -50,7 +51,7 @@ describe("TrailsBrowser", () => {
       "/trilhas/1"
     )
     expect(screen.getAllByText("2 módulos")).toHaveLength(2)
-    expect(screen.getAllByText("4 aulas")).toHaveLength(2)
+    expect(screen.getAllByText("0 de 4 aulas")).toHaveLength(2)
     expect(
       screen.getByRole("button", { name: /nova trilha/i })
     ).toBeInTheDocument()
@@ -59,11 +60,10 @@ describe("TrailsBrowser", () => {
   it("mostra o progresso de cada trilha", () => {
     render(<TrailsBrowser trails={[trail("1", "React", null, 3)]} />)
 
-    expect(screen.getByRole("progressbar")).toHaveAttribute(
-      "aria-valuenow",
-      "75"
-    )
-    expect(screen.getByText("75% concluído")).toBeInTheDocument()
+    expect(
+      screen.getByRole("img", { name: "75% concluído" })
+    ).toBeInTheDocument()
+    expect(screen.getByText("3 de 4 aulas")).toBeInTheDocument()
   })
 
   it("filtra pela busca e avisa quando nada é encontrado", async () => {

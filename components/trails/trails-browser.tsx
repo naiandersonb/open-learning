@@ -55,7 +55,7 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
         <NewTrailButton />
       </div>
       {visibleTrails.length > 0 ? (
-        <ul className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-6">
           {visibleTrails.map((trail) => (
             <li key={trail.id} className="flex min-w-0">
               <TrailCard trail={trail} />

@@ -43,23 +43,23 @@ export function CourseShell({
       <div className="min-w-0 flex-1">
         <div className="sticky top-16 z-30 flex h-14 items-center border-b bg-background px-4 sm:px-6 lg:px-10">
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon-sm"
             aria-controls="course-sidebar"
             aria-expanded={mobileOpen}
             aria-label="Mostrar ou ocultar o conteúdo da trilha"
-            className="lg:hidden"
+            className="aria-expanded:not-hover:bg-transparent lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             <PanelLeftIcon />
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon-sm"
             aria-controls="course-sidebar"
             aria-expanded={sidebarOpen}
             aria-label="Mostrar ou ocultar o conteúdo da trilha"
-            className="hidden lg:inline-flex"
+            className="hidden aria-expanded:not-hover:bg-transparent lg:inline-flex"
             onClick={() => setSidebarOpen((open) => !open)}
           >
             <PanelLeftIcon />

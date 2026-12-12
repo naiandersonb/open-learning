@@ -49,7 +49,8 @@ describe("CourseSidebar", () => {
       "href",
       "/trilhas/t1"
     )
-    expect(screen.getByText("2 módulos · 3 aulas")).toBeInTheDocument()
+    expect(screen.getByText("2 módulos")).toBeInTheDocument()
+    expect(screen.getByText("3 aulas")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Construtores" })).toHaveAttribute(
       "aria-current",
       "page"

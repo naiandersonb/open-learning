@@ -19,6 +19,8 @@
     --primary-neutral-foreground: oklch(0.985 0 0);
     --primary: var(--primary-neutral);
     --primary-foreground: var(--primary-neutral-foreground);
+    --primary-text: var(--primary);
+    --primary-text-lightness: 0.51;
     --secondary: var(--muted);
     --secondary-foreground: var(--foreground);
     --muted: oklch(0.955 0 0);
@@ -59,6 +61,7 @@
     --card: oklch(0.205 0 0);
     --primary-neutral: oklch(0.922 0 0);
     --primary-neutral-foreground: oklch(0.205 0 0);
+    --primary-text-lightness: 0.75;
     --muted: oklch(0.269 0 0);
     --muted-foreground: oklch(0.708 0 0);
     --accent: oklch(0.269 0 0);
@@ -68,11 +71,14 @@
     --ring: oklch(0.708 0 0);
 }
 
+/* --primary para texto: mesmo matiz, com a luminosidade que garante contraste em cada tema. */
+[data-trail-color] { --primary-text: oklch(from var(--primary) var(--primary-text-lightness) c h); }
+
 /*
  * Cor da trilha: troca o --primary de tudo que estiver dentro do elemento.
  * O par cor/texto de cada uma tem contraste mínimo de 4,5:1.
  */
-[data-trail-color="neutral"] { --primary: var(--primary-neutral); --primary-foreground: var(--primary-neutral-foreground); }
+[data-trail-color="neutral"] { --primary-text: var(--primary); --primary: var(--primary-neutral); --primary-foreground: var(--primary-neutral-foreground); }
 [data-trail-color="red"] { --primary: var(--color-red-600); --primary-foreground: var(--color-white); }
 [data-trail-color="orange"] { --primary: var(--color-orange-500); --primary-foreground: var(--color-neutral-950); }
 [data-trail-color="amber"] { --primary: var(--color-amber-400); --primary-foreground: var(--color-neutral-950); }
@@ -116,6 +122,7 @@
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
+    --color-primary-text: var(--primary-text);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
