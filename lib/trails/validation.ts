@@ -2,6 +2,8 @@ import { z } from "zod"
 
 import { findUnsafeUrls, type LessonDocument } from "@/lib/lessons/content"
 
+import { TRAIL_COLORS } from "./colors"
+
 const MAX_DOCUMENT_BYTES = 500_000
 
 const title = (label: string) =>
@@ -20,6 +22,7 @@ export const trailInputSchema = z.object({
     .trim()
     .max(500, "Use no máximo 500 caracteres.")
     .transform((value) => value || null),
+  color: z.enum(TRAIL_COLORS, "Escolha uma das cores da lista."),
 })
 
 export const moduleInputSchema = z.object({

@@ -7,12 +7,14 @@ import { db } from "@/lib/db/client"
 import { lessons, trailModules, trails } from "@/lib/db/schema"
 import type { LessonDocument } from "@/lib/lessons/content"
 
+import type { TrailColor } from "./colors"
 import type { TrailInput } from "./validation"
 
 export type TrailSummary = {
   id: string
   title: string
   description: string | null
+  color: TrailColor
   moduleCount: number
   lessonCount: number
   completedLessonCount: number
@@ -23,6 +25,7 @@ export type TrailOutline = {
   id: string
   title: string
   description: string | null
+  color: TrailColor
   modules: {
     id: string
     title: string
@@ -48,6 +51,7 @@ export async function listTrailSummaries(
       id: trails.id,
       title: trails.title,
       description: trails.description,
+      color: trails.color,
       updatedAt: trails.updatedAt,
       moduleCount: countDistinct(trailModules.id),
       lessonCount: count(lessons.id),
@@ -66,7 +70,7 @@ export const getTrailOutline = cache(async function getTrailOutline(
   trailId: string
 ): Promise<TrailOutline | null> {
   const trail = await db.query.trails.findFirst({
-    columns: { id: true, title: true, description: true },
+    columns: { id: true, title: true, description: true, color: true },
     where: and(eq(trails.id, trailId), eq(trails.ownerId, ownerId)),
     with: {
       modules: {

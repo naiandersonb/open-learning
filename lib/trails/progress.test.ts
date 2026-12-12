@@ -25,6 +25,7 @@ describe("progresso da trilha e do módulo", () => {
     id: "t1",
     title: "Go",
     description: null,
+    color: "neutral",
     modules: [
       {
         id: "m1",

@@ -55,13 +55,13 @@ describe("createTrailAction", () => {
   it("devolve erros de campo sem gravar e preserva o que foi digitado", async () => {
     const state = await actions.createTrailAction(
       initialFormState,
-      form({ title: " ", description: "rascunho" })
+      form({ title: " ", description: "rascunho", color: "teal" })
     )
 
     expect(state).toMatchObject({
       status: "error",
       fieldErrors: { title: "Informe o título da trilha." },
-      values: { title: " ", description: "rascunho" },
+      values: { title: " ", description: "rascunho", color: "teal" },
     })
     expect(repository.createTrail).not.toHaveBeenCalled()
   })
@@ -72,12 +72,13 @@ describe("createTrailAction", () => {
     await expect(
       actions.createTrailAction(
         initialFormState,
-        form({ title: "Go", description: "" })
+        form({ title: "Go", description: "", color: "sky" })
       )
     ).rejects.toThrow(`REDIRECT:/trilhas/${TRAIL_ID}`)
     expect(repository.createTrail).toHaveBeenCalledWith(USER_ID, {
       title: "Go",
       description: null,
+      color: "sky",
     })
   })
 
@@ -88,13 +89,13 @@ describe("createTrailAction", () => {
 
     const state = await actions.createTrailAction(
       initialFormState,
-      form({ title: "Go", description: "x" })
+      form({ title: "Go", description: "x", color: "sky" })
     )
 
     expect(state).toEqual({
       status: "error",
       message: "Não foi possível salvar. Tente de novo.",
-      values: { title: "Go", description: "x" },
+      values: { title: "Go", description: "x", color: "sky" },
     })
   })
 })
@@ -107,7 +108,7 @@ describe("updateTrailAction", () => {
       actions.updateTrailAction(
         TRAIL_ID,
         initialFormState,
-        form({ title: "Novo", description: "" })
+        form({ title: "Novo", description: "", color: "neutral" })
       )
     ).rejects.toThrow("NOT_FOUND")
   })
@@ -117,7 +118,7 @@ describe("updateTrailAction", () => {
       actions.updateTrailAction(
         "1 or 1=1",
         initialFormState,
-        form({ title: "x", description: "" })
+        form({ title: "x", description: "", color: "neutral" })
       )
     ).rejects.toThrow("NOT_FOUND")
     expect(repository.updateTrail).not.toHaveBeenCalled()

@@ -10,28 +10,55 @@ import {
 describe("trailInputSchema", () => {
   it("apara o título e transforma descrição vazia em null", () => {
     expect(
-      trailInputSchema.parse({ title: "  TypeScript  ", description: "   " })
+      trailInputSchema.parse({
+        title: "  TypeScript  ",
+        description: "   ",
+        color: "sky",
+      })
     ).toEqual({
       title: "TypeScript",
       description: null,
+      color: "sky",
     })
   })
 
   it("exige título", () => {
-    const result = trailInputSchema.safeParse({ title: " ", description: "" })
+    const result = trailInputSchema.safeParse({
+      title: " ",
+      description: "",
+      color: "sky",
+    })
     expect(result.success).toBe(false)
     expect(result.error?.issues[0]?.message).toBe("Informe o título da trilha.")
   })
 
   it("limita título a 120 e descrição a 500 caracteres", () => {
     expect(
-      trailInputSchema.safeParse({ title: "a".repeat(121), description: "" })
-        .success
+      trailInputSchema.safeParse({
+        title: "a".repeat(121),
+        description: "",
+        color: "sky",
+      }).success
     ).toBe(false)
     expect(
-      trailInputSchema.safeParse({ title: "ok", description: "a".repeat(501) })
-        .success
+      trailInputSchema.safeParse({
+        title: "ok",
+        description: "a".repeat(501),
+        color: "sky",
+      }).success
     ).toBe(false)
+  })
+
+  it("recusa cor fora da lista", () => {
+    const result = trailInputSchema.safeParse({
+      title: "Go",
+      description: "",
+      color: "#ff0000",
+    })
+    expect(result.error?.issues[0]).toMatchObject({
+      path: ["color"],
+      message: "Escolha uma das cores da lista.",
+    })
   })
 })
 

@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
+import { createTrailAction } from "@/lib/trails/actions"
 import type { TrailSummary } from "@/lib/trails/repository"
 
 import { TrailsBrowser } from "./trails-browser"
@@ -22,6 +23,7 @@ const trail = (
   id,
   title,
   description,
+  color: "sky",
   moduleCount: 2,
   lessonCount: 4,
   completedLessonCount,
@@ -47,7 +49,8 @@ describe("TrailsBrowser", () => {
       "href",
       "/trilhas/1"
     )
-    expect(screen.getAllByText("2 módulos · 4 aulas")).toHaveLength(2)
+    expect(screen.getAllByText("2 módulos")).toHaveLength(2)
+    expect(screen.getAllByText("4 aulas")).toHaveLength(2)
     expect(
       screen.getByRole("button", { name: /nova trilha/i })
     ).toBeInTheDocument()
@@ -96,5 +99,33 @@ describe("TrailsBrowser", () => {
     ).toBeInTheDocument()
     expect(screen.getByLabelText("Título da trilha")).toHaveFocus()
     expect(screen.getByLabelText("Descrição (opcional)")).toBeInTheDocument()
+  })
+
+  it("envia a cor escolhida e começa com a cor padrão", async () => {
+    vi.mocked(createTrailAction).mockResolvedValue({ status: "success" })
+    const user = userEvent.setup()
+    render(<TrailsBrowser trails={[trail("1", "React")]} />)
+
+    await user.click(screen.getByRole("button", { name: /nova trilha/i }))
+    expect(await screen.findByRole("radio", { name: "Neutro" })).toBeChecked()
+
+    await user.type(screen.getByLabelText("Título da trilha"), "Go")
+    await user.click(screen.getByRole("radio", { name: "Violeta" }))
+    await user.click(screen.getByRole("button", { name: "Criar trilha" }))
+
+    const formData = vi.mocked(createTrailAction).mock.lastCall?.[1]
+    expect(formData?.get("color")).toBe("violet")
+  })
+
+  it("abre a edição com a cor atual da trilha", async () => {
+    const user = userEvent.setup()
+    render(<TrailsBrowser trails={[trail("1", "React")]} />)
+
+    await user.click(
+      screen.getByRole("button", { name: "Ações da trilha React" })
+    )
+    await user.click(await screen.findByRole("menuitem", { name: "Editar" }))
+
+    expect(await screen.findByRole("radio", { name: "Celeste" })).toBeChecked()
   })
 })

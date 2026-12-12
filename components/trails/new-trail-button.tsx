@@ -3,27 +3,26 @@
 import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 
-import { TitleFormDialog } from "@/components/title-form-dialog"
 import { Button } from "@/components/ui/button"
 import { createTrailAction } from "@/lib/trails/actions"
+
+import { TrailFormDialog } from "./trail-form-dialog"
 
 export function NewTrailButton({ label = "Nova trilha" }: { label?: string }) {
   const [open, setOpen] = useState(false)
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>
+      <Button size="xl" onClick={() => setOpen(true)}>
         <PlusIcon data-icon="inline-start" />
         {label}
       </Button>
-      <TitleFormDialog
+      <TrailFormDialog
         open={open}
         onOpenChange={setOpen}
         heading="Nova trilha"
-        description="Dê um nome à trilha. Módulos e aulas entram depois."
-        titleLabel="Título da trilha"
+        description="Dê um nome e uma cor à trilha. Módulos e aulas entram depois."
         submitLabel="Criar trilha"
-        withDescription
         action={createTrailAction}
       />
     </>

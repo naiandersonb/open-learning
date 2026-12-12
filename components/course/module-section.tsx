@@ -70,7 +70,7 @@ export function ModuleSection({
           </span>
           <span
             aria-hidden
-            className="ml-auto shrink-0 font-mono text-xs font-normal text-muted-foreground tabular-nums"
+            className="ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums"
           >
             {progress.completed}/{progress.total}
           </span>
@@ -119,7 +119,7 @@ export function ModuleSection({
                   className={cn(
                     "flex items-center gap-2.5 py-2 pr-6 pl-10 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
                     active &&
-                      "bg-accent font-medium text-foreground shadow-[inset_3px_0_0_var(--progress)]"
+                      "bg-accent font-medium text-foreground shadow-[inset_3px_0_0_var(--primary)]"
                   )}
                 >
                   <span className="truncate">{lesson.title}</span>
@@ -128,13 +128,13 @@ export function ModuleSection({
                       {" "}
                       <span className="sr-only">(concluída)</span>
                       <span
-                        className="ml-auto size-2.5 shrink-0 border border-foreground bg-state-done"
+                        className="ml-auto size-2.5 shrink-0 rounded-full bg-primary"
                         aria-hidden
                       />
                     </>
                   ) : (
                     <span
-                      className="ml-auto size-2.5 shrink-0 border border-border"
+                      className="ml-auto size-2.5 shrink-0 rounded-full border border-muted-foreground/50"
                       aria-hidden
                     />
                   )}
@@ -169,7 +169,7 @@ export function ModuleSection({
         heading="Renomear módulo"
         titleLabel="Título do módulo"
         submitLabel="Salvar"
-        defaultValues={{ title: module.title }}
+        defaultTitle={module.title}
         action={renameModuleAction.bind(null, module.id)}
       />
       <ConfirmDialog

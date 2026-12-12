@@ -23,6 +23,7 @@ const outline: TrailOutline = {
   id: "t1",
   title: "JavaScript",
   description: null,
+  color: "neutral",
   modules: [
     {
       id: "m1",

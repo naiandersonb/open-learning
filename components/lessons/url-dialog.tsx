@@ -3,6 +3,7 @@
 import { useState } from "react"
 
 import { FormField } from "@/components/form-field"
+import { useTrailColor } from "@/components/trails/trail-color-scope"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -28,9 +29,13 @@ type UrlDialogProps = {
 }
 
 export function UrlDialog(props: UrlDialogProps) {
+  const trailColor = useTrailColor()
+
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
-      <DialogContent>{props.open && <UrlForm {...props} />}</DialogContent>
+      <DialogContent data-trail-color={trailColor}>
+        {props.open && <UrlForm {...props} />}
+      </DialogContent>
     </Dialog>
   )
 }

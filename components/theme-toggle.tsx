@@ -10,7 +10,7 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       size="icon-sm"
       aria-label="Alternar tema claro e escuro"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}

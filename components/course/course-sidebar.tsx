@@ -23,7 +23,7 @@ export function CourseSidebar({ outline }: { outline: TrailOutline }) {
       <div className="grid gap-4 border-b p-6">
         <Link
           href="/"
-          className="flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-foreground"
+          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
           <ChevronLeftIcon className="size-3.5" aria-hidden />
           Minhas trilhas
@@ -32,11 +32,11 @@ export function CourseSidebar({ outline }: { outline: TrailOutline }) {
           <div className="grid gap-1">
             <Link
               href={`/trilhas/${outline.id}`}
-              className="font-heading text-xl leading-tight font-medium tracking-tight hover:text-muted-foreground"
+              className="font-heading text-xl leading-tight font-semibold tracking-tight hover:text-muted-foreground"
             >
               {outline.title}
             </Link>
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {moduleCountLabel(outline.modules.length)} ·{" "}
               {lessonCountLabel(lessonCount)}
             </p>

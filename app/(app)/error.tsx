@@ -11,7 +11,7 @@ export default function AppError({
   return (
     <main className="grid flex-1 place-items-center px-4 py-16">
       <div className="grid max-w-sm gap-4 text-center">
-        <h1 className="font-heading text-3xl font-medium tracking-[-0.03em]">
+        <h1 className="font-heading text-3xl font-semibold tracking-tight">
           Não foi possível carregar
         </h1>
         <p className="text-sm text-muted-foreground">

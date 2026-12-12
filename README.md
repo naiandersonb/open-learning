@@ -46,4 +46,11 @@ npm run dev
 - `lib/lessons`: regras do documento da aula (índice de títulos, validação de URLs).
 - `components/lessons`: configuração do Tiptap, editor, barra de ferramentas e visualizador.
 
+## Design system
+
+- **Cores:** os tokens ficam em `app/globals.css`, em escala de cinza, no padrão do shadcn. Vermelho só aparece em erro e exclusão.
+- **Cor da trilha:** escolhida ao criar ou editar a trilha, entre as 12 de `lib/trails/colors.ts`. O atributo `data-trail-color` troca `--primary` dentro do elemento, então use `bg-primary` e `text-primary-foreground` para o que deve seguir a trilha. Para incluir uma cor, adicione em `lib/trails/colors.ts` e em `app/globals.css`.
+- **Formas:** botões, campos e avatares são arredondados; cards, diálogos e menus têm canto reto.
+- **Anéis:** `components/rings.tsx` pinta `public/rings.svg` com o `--primary` do contexto.
+
 O tema claro/escuro segue o sistema; o botão no cabeçalho ou a tecla `d` alterna.

@@ -1,8 +1,9 @@
 "use client"
 
-import { RouteIcon, SearchIcon } from "lucide-react"
+import { SearchIcon } from "lucide-react"
 import { useDeferredValue, useState } from "react"
 
+import { Rings } from "@/components/rings"
 import { Input } from "@/components/ui/input"
 import type { TrailSummary } from "@/lib/trails/repository"
 import { filterTrails } from "@/lib/trails/search"
@@ -17,13 +18,11 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
 
   if (trails.length === 0) {
     return (
-      <section className="flex flex-col items-start gap-4 border-t px-6 py-16 sm:px-10">
-        <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-pencil text-ink">
-          <RouteIcon />
-        </span>
-        <h2 className="font-heading text-2xl font-medium tracking-tight">
+      <section className="relative grid justify-items-start gap-4 overflow-hidden border bg-card px-6 pt-52 pb-10 sm:px-10">
+        <Rings className="-top-44 -left-44 size-88" />
+        <h1 className="text-2xl font-semibold tracking-tight">
           Nenhuma trilha ainda
-        </h2>
+        </h1>
         <p className="max-w-md text-sm text-muted-foreground">
           Uma trilha agrupa módulos e aulas sobre um assunto, como “TypeScript”
           ou “Algoritmos”.
@@ -34,37 +33,37 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
   }
 
   return (
-    <section className="grid overflow-hidden">
-      <div className="flex flex-col-reverse gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-        <NewTrailButton />
-        <label className="relative flex items-center sm:w-80">
-          <SearchIcon
-            className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground"
-            aria-hidden
-          />
+    <section className="grid gap-7">
+      <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        <h1 className="mr-auto text-2xl font-semibold tracking-tight">
+          Minhas trilhas
+        </h1>
+        <label className="relative order-last flex w-full items-center md:order-none md:w-96">
           <span className="sr-only">Buscar nas minhas trilhas</span>
           <Input
             type="search"
             placeholder="Buscar nas minhas trilhas"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="pl-10"
+            className="h-12 pr-12 md:text-base"
+          />
+          <SearchIcon
+            className="pointer-events-none absolute right-4 size-5"
+            aria-hidden
           />
         </label>
+        <NewTrailButton />
       </div>
       {visibleTrails.length > 0 ? (
-        <ul className="-mr-px grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {visibleTrails.map((trail) => (
-            <li key={trail.id} className="flex border-r border-b">
+            <li key={trail.id} className="flex min-w-0">
               <TrailCard trail={trail} />
             </li>
           ))}
         </ul>
       ) : (
-        <p
-          role="status"
-          className="border-t px-6 py-12 text-sm text-muted-foreground sm:px-10"
-        >
+        <p role="status" className="py-12 text-sm text-muted-foreground">
           Nenhuma trilha encontrada para “{deferredQuery}”.
         </p>
       )}

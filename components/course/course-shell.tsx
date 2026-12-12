@@ -43,7 +43,7 @@ export function CourseShell({
       <div className="min-w-0 flex-1">
         <div className="sticky top-16 z-30 flex h-14 items-center border-b bg-background px-4 sm:px-6 lg:px-10">
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon-sm"
             aria-controls="course-sidebar"
             aria-expanded={mobileOpen}
@@ -54,7 +54,7 @@ export function CourseShell({
             <PanelLeftIcon />
           </Button>
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon-sm"
             aria-controls="course-sidebar"
             aria-expanded={sidebarOpen}
