@@ -5,7 +5,6 @@ import { buttonVariants } from "@/components/ui/button"
 import type { TrailSummary } from "@/lib/trails/repository"
 import { cn } from "@/lib/utils"
 
-/** No claro é um card solto; no escuro ocupa a moldura da página de lado a lado. */
 export function LastTrailCover({
   trail,
   viewed,
@@ -16,7 +15,7 @@ export function LastTrailCover({
   return (
     <section
       aria-label="Continuar estudando"
-      className="relative mx-4 mb-5.75 flex min-h-70 flex-col items-start overflow-hidden rounded-lg border bg-card px-4 pt-4.25 pb-4.75 sm:mx-4.5 sm:px-14.75 dark:mx-0 dark:mb-0 dark:rounded-none dark:border-x-0 dark:bg-background dark:sm:px-7.25"
+      className="relative mx-4 mb-5.75 flex min-h-70 flex-col items-start overflow-hidden rounded-lg border bg-card px-4 pt-4.25 pb-4.75 sm:mx-4.5 sm:px-14.75"
     >
       <TrailGlow color={trail.color} />
       <p className="relative text-sm">
@@ -26,7 +25,7 @@ export function LastTrailCover({
         {trail.title}
       </h2>
       {trail.description && (
-        <p className="relative mt-1 line-clamp-4 max-w-135 leading-5 text-muted-foreground dark:mt-2">
+        <p className="relative mt-1 line-clamp-4 max-w-135 leading-5 text-muted-foreground">
           {trail.description}
         </p>
       )}
@@ -57,7 +56,7 @@ function TrailGlow({ color }: { color: TrailSummary["color"] }) {
       <svg
         width={400}
         height={400}
-        className="overflow-visible blur-[85.6px] dark:-translate-x-9.5 dark:opacity-20"
+        className="overflow-visible blur-[85.6px] dark:opacity-20"
       >
         <circle cx={318.5} cy={134.5} r={141.5} className="fill-primary" />
         <ellipse cx={327} cy={207} rx={125} ry={114} fill="#8b918a" />

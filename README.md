@@ -53,7 +53,7 @@ npm run dev
 - **Formas:** botões, campos, cards, diálogos e menus têm raio de 4px (`--radius`); avatares são redondos.
 - **Anéis de progresso:** `components/trails/progress-rings.tsx` desenha um anel por módulo e um trecho por aula, no cabeçalho da trilha. Módulos com muitas aulas agrupam aulas no mesmo trecho; a conta fica em `lib/trails/ring-geometry.ts`.
 - **Fonte:** Plus Jakarta Sans em tudo; IBM Plex Mono no código.
-- **Home:** segue um protótipo por tema. No claro, a última trilha é um card solto; no escuro, ela ocupa a moldura de lado a lado e cada trilha ganha uma célula com borda. As diferenças ficam nas classes `dark:` de `last-trail-cover.tsx` e `trails-browser.tsx`.
+- **Home:** o layout é o mesmo nos dois temas; use `dark:` só para cor.
 - **Conteúdo da trilha:** em tela grande é a barra lateral de `components/course/course-shell.tsx`; em tela pequena, o drawer de `components/course/course-drawer.tsx`, que abre pela esquerda e fecha arrastando. Os dois usam a curva `ease-drawer`, do [Smooth Drawer](https://kokonutui.com/docs/navigation/smooth-drawer) da Kokonut UI (MIT).
 - **Anéis decorativos:** `components/rings.tsx` pinta `public/rings.svg` com o `--primary` do contexto, no login e na lista vazia.
 - **Última trilha vista:** a capa da home lê o cookie `ultima-trilha`, gravado ao abrir uma trilha. Vale por navegador; sem ele, aparece a trilha atualizada por último.

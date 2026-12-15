@@ -33,11 +33,9 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
   }
 
   return (
-    <section className="border-y pb-5.75 dark:border-y-0">
-      <div className="flex flex-wrap items-center gap-3 px-4 py-9.5 sm:pr-9.5 sm:pl-10 dark:pt-17.5 dark:pb-8.25 dark:sm:pr-9.25 dark:sm:pl-7.25">
-        <h1 className="mr-auto text-2xl font-bold dark:md:translate-y-3.25">
-          Minhas trilhas
-        </h1>
+    <section className="border-y pb-5.75">
+      <div className="flex flex-wrap items-center gap-3 px-4 py-9.5 sm:pr-9.5 sm:pl-10">
+        <h1 className="mr-auto text-2xl font-bold">Minhas trilhas</h1>
         <label className="relative order-last flex w-full items-center md:order-none md:w-85.5">
           <span className="sr-only">Buscar nas minhas trilhas</span>
           <Input
@@ -56,12 +54,9 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
         <NewTrailButton />
       </div>
       {visibleTrails.length > 0 ? (
-        <ul className="grid md:grid-cols-2 dark:gap-px">
+        <ul className="grid md:grid-cols-2">
           {visibleTrails.map((trail) => (
-            <li
-              key={trail.id}
-              className="flex min-w-0 p-1.5 ring-border dark:pt-2.25 dark:pr-1.25 dark:pb-2 dark:ring-1"
-            >
+            <li key={trail.id} className="flex min-w-0 p-1.5">
               <TrailCard trail={trail} />
             </li>
           ))}

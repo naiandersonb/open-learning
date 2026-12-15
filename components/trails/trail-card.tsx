@@ -49,7 +49,7 @@ export function TrailCard({ trail }: { trail: TrailSummary }) {
             </span>
           </Progress>
         </div>
-        <div className="flex gap-1.5 border-t px-3.75 pt-1.75 pb-2.25 dark:pt-2 dark:pb-2">
+        <div className="flex gap-1.5 border-t px-3.75 pt-1.75 pb-2.25">
           <TrailTag>
             {moduleCountLabel(trail.modules.length, TAG_DIGITS)}
           </TrailTag>

@@ -19,7 +19,7 @@ export default async function MyTrailsPage() {
 
   return (
     <main className="mx-auto w-full max-w-home flex-1 sm:border-x">
-      <p className="px-4 pt-13.75 pb-8 leading-5 sm:px-7.25 dark:pt-10.25 dark:pb-4.25">
+      <p className="px-4 pt-13.75 pb-8 leading-5 sm:px-7.25">
         Bem-vindo de volta,
         <span className="mt-px block truncate text-2xl font-bold">
           {user.name || user.email}
