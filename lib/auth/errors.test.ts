@@ -28,10 +28,6 @@ describe("describeAuthFailure", () => {
 describe("describeGoogleCallbackError", () => {
   it.each([
     ["access_denied", "O login com o Google foi cancelado."],
-    [
-      "account_not_linked",
-      "Já existe uma conta com este e-mail. Entre com e-mail e senha.",
-    ],
     ["qualquer_outro", "Não foi possível entrar com o Google. Tente de novo."],
   ])("traduz %s", (code, message) => {
     expect(describeGoogleCallbackError(code)).toBe(message)

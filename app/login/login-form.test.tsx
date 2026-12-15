@@ -91,4 +91,20 @@ describe("LoginForm", () => {
       "O login com o Google foi cancelado."
     )
   })
+
+  it("pede a senha para conectar o Google a uma conta existente", async () => {
+    actions.signInAction.mockResolvedValue({ status: "idle" })
+    const user = userEvent.setup()
+    render(<LoginForm linkGoogle />)
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Entre com sua senha para conectar o Google"
+    )
+    await user.click(
+      screen.getByRole("button", { name: "Entrar e conectar o Google" })
+    )
+
+    const formData: FormData = actions.signInAction.mock.lastCall?.[1]
+    expect(formData.get("linkGoogle")).toBe("true")
+  })
 })

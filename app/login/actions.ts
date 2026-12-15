@@ -4,6 +4,7 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import { describeAuthFailure } from "@/lib/auth/errors"
+import { startGoogleLink } from "@/lib/auth/link-google"
 import { auth } from "@/lib/auth/server"
 import { signInSchema, signUpSchema } from "@/lib/auth/validation"
 import { formValues, invalidFormState, type FormState } from "@/lib/form-state"
@@ -24,6 +25,14 @@ export async function signInAction(
       message: describeAuthFailure(error),
       values: safeValues,
     }
+  }
+
+  if (formData.has("linkGoogle")) {
+    const origin = (await headers()).get("origin")
+    const googleUrl =
+      origin && (await startGoogleLink(origin, parsed.data.email))
+    // Sem a URL, a pessoa já entrou com a senha: segue para o app.
+    if (googleUrl) redirect(googleUrl)
   }
 
   redirect("/")

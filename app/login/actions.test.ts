@@ -8,7 +8,10 @@ const auth = vi.hoisted(() => ({
   signOut: vi.fn(),
 }))
 
+const startGoogleLink = vi.hoisted(() => vi.fn())
+
 vi.mock("@/lib/auth/server", () => ({ auth }))
+vi.mock("@/lib/auth/link-google", () => ({ startGoogleLink }))
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ origin: "https://feynly.test" }),
 }))
@@ -68,6 +71,46 @@ describe("signInAction", () => {
     expect(auth.signIn.email).toHaveBeenCalledWith({
       email: "ana@exemplo.com",
       password: "certa123",
+    })
+  })
+
+  describe("conectando o Google", () => {
+    const credentials = {
+      email: "ana@exemplo.com",
+      password: "certa123",
+      linkGoogle: "true",
+    }
+
+    it("segue para o Google depois de entrar com a senha", async () => {
+      auth.signIn.email.mockResolvedValue({ data: {}, error: null })
+      startGoogleLink.mockResolvedValue("https://neon.test/link")
+
+      await expect(
+        signInAction(initialFormState, form(credentials))
+      ).rejects.toThrow("REDIRECT:https://neon.test/link")
+      expect(startGoogleLink).toHaveBeenCalledWith(
+        "https://feynly.test",
+        "ana@exemplo.com"
+      )
+    })
+
+    it("não conecta quando a senha está errada", async () => {
+      startGoogleLink.mockClear()
+      auth.signIn.email.mockResolvedValue({ error: { status: 401 } })
+
+      const state = await signInAction(initialFormState, form(credentials))
+
+      expect(state.status).toBe("error")
+      expect(startGoogleLink).not.toHaveBeenCalled()
+    })
+
+    it("entra no app mesmo se a conexão não começar", async () => {
+      auth.signIn.email.mockResolvedValue({ data: {}, error: null })
+      startGoogleLink.mockResolvedValue(null)
+
+      await expect(
+        signInAction(initialFormState, form(credentials))
+      ).rejects.toThrow(/^REDIRECT:\/$/)
     })
   })
 })
