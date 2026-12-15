@@ -18,7 +18,7 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
 
   if (trails.length === 0) {
     return (
-      <section className="relative grid justify-items-start gap-4 overflow-hidden border-y bg-card px-6 pt-52 pb-10 sm:px-10">
+      <section className="relative grid justify-items-start gap-4 overflow-hidden border-y bg-card px-4 pt-52 pb-10 sm:px-7.25">
         <Rings className="-top-44 -left-44 size-88" />
         <h1 className="text-2xl font-semibold tracking-tight">
           Nenhuma trilha ainda
@@ -33,8 +33,8 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
   }
 
   return (
-    <section className="-mx-px border-y bg-background pb-5.75 dark:mx-0 dark:border-y-0 dark:bg-transparent">
-      <div className="flex flex-wrap items-center gap-3 px-4 py-9.5 sm:pr-9.75 sm:pl-10.25 dark:pt-17.5 dark:pb-8.25 dark:sm:pr-9.25 dark:sm:pl-7.25">
+    <section className="border-y pb-5.75 dark:border-y-0">
+      <div className="flex flex-wrap items-center gap-3 px-4 py-9.5 sm:pr-9.5 sm:pl-10 dark:pt-17.5 dark:pb-8.25 dark:sm:pr-9.25 dark:sm:pl-7.25">
         <h1 className="mr-auto text-2xl font-bold dark:md:translate-y-3.25">
           Minhas trilhas
         </h1>
