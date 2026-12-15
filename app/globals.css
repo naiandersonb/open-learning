@@ -37,6 +37,9 @@
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
+    --badge: #f9f9f8;
+    --badge-foreground: #63635e;
+    --badge-border: #dad9d6;
     --radius: 0.25rem;
     --header-height: 3.375rem;
     --sidebar: var(--background);
@@ -68,6 +71,9 @@
     --muted-foreground: #7c7b74;
     --accent: #222221;
     --destructive: oklch(0.704 0.191 22.216);
+    --badge: #191918;
+    --badge-foreground: #b5b3ad;
+    --badge-border: #3b3a37;
     --border: #3b3a37;
     --ring: #7c7b74;
 }
@@ -117,6 +123,9 @@
     --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
+    --color-badge: var(--badge);
+    --color-badge-foreground: var(--badge-foreground);
+    --color-badge-border: var(--badge-border);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
     --color-accent-foreground: var(--accent-foreground);

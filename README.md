@@ -53,6 +53,8 @@ npm run dev
 - **Formas:** botões, campos, cards, diálogos e menus têm raio de 4px (`--radius`); avatares são redondos.
 - **Anéis de progresso:** `components/trails/progress-rings.tsx` desenha um anel por módulo e um trecho por aula, no cabeçalho da trilha. Módulos com muitas aulas agrupam aulas no mesmo trecho; a conta fica em `lib/trails/ring-geometry.ts`.
 - **Fonte:** Plus Jakarta Sans em tudo; IBM Plex Mono no código.
+- **Badge:** `components/ui/badge.tsx` segue o `docs-badge` do laravel.com.
+- **Botão com texto deslizante:** `components/kokonutui/slide-text-button.tsx`, o [Slide Text Button](https://kokonutui.com/docs/buttons/slide-text-button) da Kokonut UI (MIT) com as cores do tema, na capa da home.
 - **Home:** o layout é o mesmo nos dois temas; use `dark:` só para cor.
 - **Conteúdo da trilha:** em tela grande é a barra lateral de `components/course/course-shell.tsx`; em tela pequena, o drawer de `components/course/course-drawer.tsx`, que abre pela esquerda e fecha arrastando. Os dois usam a curva `ease-drawer`, do [Smooth Drawer](https://kokonutui.com/docs/navigation/smooth-drawer) da Kokonut UI (MIT).
 - **Anéis decorativos:** `components/rings.tsx` pinta `public/rings.svg` com o `--primary` do contexto, no login e na lista vazia.

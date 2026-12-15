@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
-import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google"
+import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google"
 
-import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import "./globals.css"
 
-const jakartaSans = Plus_Jakarta_Sans({
+const primaryFont = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
+  // weight: ["300", "400", "500", "700"],
 })
 
 const plexMono = IBM_Plex_Mono({
@@ -33,7 +34,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         "font-sans",
-        jakartaSans.variable,
+        primaryFont.variable,
         plexMono.variable
       )}
     >

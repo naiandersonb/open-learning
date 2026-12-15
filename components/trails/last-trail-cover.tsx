@@ -1,9 +1,8 @@
 import { ChevronRightIcon } from "lucide-react"
-import Link from "next/link"
 
-import { buttonVariants } from "@/components/ui/button"
+import SlideTextButton from "@/components/kokonutui/slide-text-button"
+import { Badge } from "@/components/ui/badge"
 import type { TrailSummary } from "@/lib/trails/repository"
-import { cn } from "@/lib/utils"
 
 export function LastTrailCover({
   trail,
@@ -15,12 +14,12 @@ export function LastTrailCover({
   return (
     <section
       aria-label="Continuar estudando"
-      className="relative mx-4 mb-5.75 flex min-h-70 flex-col items-start overflow-hidden rounded-lg border bg-card px-4 pt-4.25 pb-4.75 sm:mx-4.5 sm:px-14.75"
+      className="relative mx-4 mb-5.75 flex min-h-70 flex-col items-start overflow-hidden rounded-lg border bg-card px-4 pt-4.25 pb-4.75 sm:mx-4.5"
     >
       <TrailGlow color={trail.color} />
-      <p className="relative text-sm">
+      <Badge className="relative">
         {viewed ? "Última trilha vista" : "Última trilha atualizada"}
-      </p>
+      </Badge>
       <h2 className="relative mt-3 max-w-2xl text-2xl leading-tight font-bold text-balance wrap-anywhere sm:text-[2rem]">
         {trail.title}
       </h2>
@@ -30,16 +29,16 @@ export function LastTrailCover({
         </p>
       )}
       <div className="relative mt-auto pt-8">
-        <Link
+        <SlideTextButton
           href={`/trilhas/${trail.id}`}
-          className={cn(
-            buttonVariants({ size: "xl" }),
-            "w-39 justify-start gap-4 pr-0"
-          )}
-        >
-          Continuar
-          <ChevronRightIcon data-icon="inline-end" aria-hidden />
-        </Link>
+          text={
+            <>
+              Continuar
+              <ChevronRightIcon className="size-4" aria-hidden />
+            </>
+          }
+          className="min-w-39 px-7 text-sm font-bold tracking-normal md:min-w-39"
+        />
       </div>
     </section>
   )

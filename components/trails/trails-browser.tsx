@@ -33,10 +33,10 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
   }
 
   return (
-    <section className="border-y pb-5.75">
-      <div className="flex flex-wrap items-center gap-3 px-4 py-9.5 sm:pr-9.5 sm:pl-10">
+    <section className="border-y px-4 pb-5.75">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-2 py-9.5">
         <h1 className="mr-auto text-2xl font-bold">Minhas trilhas</h1>
-        <label className="relative order-last flex w-full items-center md:order-none md:w-85.5">
+        <label className="relative order-last flex w-full items-center md:order-0 md:w-85.5">
           <span className="sr-only">Buscar nas minhas trilhas</span>
           <Input
             type="search"
