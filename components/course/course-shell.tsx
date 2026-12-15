@@ -26,12 +26,15 @@ export function CourseShell({
   )
 
   return (
-    <div className="relative mx-auto flex w-full max-w-frame flex-1 lg:border-x">
+    <div
+      data-slot="course-shell"
+      className="relative mx-auto flex w-full max-w-frame flex-1 lg:border-x"
+    >
       <aside
         id="course-sidebar"
         inert={!sidebarOpen}
         className={cn(
-          "sticky top-16 hidden h-[calc(100svh-4rem)] shrink-0 justify-end overflow-hidden transition-[width] duration-500 ease-drawer motion-reduce:transition-none lg:flex",
+          "sticky top-header hidden h-[calc(100svh-var(--header-height))] shrink-0 justify-end overflow-hidden transition-[width] duration-500 ease-drawer motion-reduce:transition-none lg:flex",
           sidebarOpen ? "w-80" : "w-0"
         )}
       >
@@ -48,7 +51,7 @@ export function CourseShell({
         </div>
       </aside>
       <div className="min-w-0 flex-1">
-        <div className="sticky top-16 z-30 flex h-14 items-center border-b bg-background px-4 sm:px-6 lg:px-10">
+        <div className="sticky top-header z-30 flex h-14 items-center border-b bg-background px-4 sm:px-6 lg:px-10">
           <CourseDrawer
             open={drawerOpenedAt === pathname}
             onOpenChange={setDrawerOpen}

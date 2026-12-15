@@ -29,17 +29,3 @@ export function outlineProgress(outline: {
 export function progressLabel({ percent }: Progress) {
   return `${percent}% concluído`
 }
-
-/** Em que ponto da trilha, de 0 a 100, cada módulo termina. Início e fim ficam de fora. */
-export function moduleEndPercents(modules: ModuleLessons[]): number[] {
-  const { total } = outlineProgress({ modules })
-  let lessonsSoFar = 0
-  const ends = new Set<number>()
-  for (const { lessons } of modules) {
-    lessonsSoFar += lessons.length
-    if (lessonsSoFar > 0 && lessonsSoFar < total) {
-      ends.add((lessonsSoFar / total) * 100)
-    }
-  }
-  return [...ends]
-}

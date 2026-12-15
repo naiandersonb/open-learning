@@ -5,38 +5,43 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Paleta neutra: só branco, cinza e preto. O único tom fora dela é o vermelho de erro e exclusão.
+ * Paleta do laravel.com: a escala "sand" clara em :root e a escura em .dark.
+ * O vermelho de erro e exclusão é o único tom fora dela.
  * A cor de destaque vem da trilha, em [data-trail-color].
  */
 :root {
-    --background: oklch(0.985 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
+    --background: #fdfdfc;
+    --foreground: #21201c;
+    --card: #ffffff;
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
-    --primary-neutral: oklch(0.205 0 0);
-    --primary-neutral-foreground: oklch(0.985 0 0);
+    --primary-neutral: #21201c;
+    --primary-neutral-foreground: #fdfdfc;
     --primary: var(--primary-neutral);
     --primary-foreground: var(--primary-neutral-foreground);
     --primary-text: var(--primary);
     --primary-text-lightness: 0.51;
     --secondary: var(--muted);
     --secondary-foreground: var(--foreground);
-    --muted: oklch(0.955 0 0);
-    --muted-foreground: oklch(0.52 0 0);
-    --accent: oklch(0.955 0 0);
+    --muted: #f1f0ef;
+    --muted-foreground: #8d8d86;
+    --accent: #f1f0ef;
     --accent-foreground: var(--foreground);
     --destructive: oklch(0.55 0.23 27.325);
-    --border: oklch(0.9 0 0);
+    --border: #e9e8e6;
     --input: var(--border);
-    --ring: oklch(0.556 0 0);
+    --ring: #8d8d86;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --badge: #f9f9f8;
+    --badge-foreground: #63635e;
+    --badge-border: #dad9d6;
+    --radius: 0.25rem;
+    --header-height: 3.375rem;
     --sidebar: var(--background);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
@@ -45,8 +50,8 @@
     --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
-    --code-background: oklch(0.205 0 0);
-    --code-header: oklch(0.269 0 0);
+    --code-background: #191918;
+    --code-header: #222221;
     --code-foreground: oklch(0.97 0 0);
     --code-muted: oklch(0.708 0 0);
     --code-keyword: var(--color-rose-300);
@@ -56,19 +61,21 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --primary-neutral: oklch(0.922 0 0);
-    --primary-neutral-foreground: oklch(0.205 0 0);
+    --background: #111110;
+    --foreground: #eeeeec;
+    --card: #191918;
+    --primary-neutral: #eeeeec;
+    --primary-neutral-foreground: #111110;
     --primary-text-lightness: 0.75;
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
+    --muted: #222221;
+    --muted-foreground: #7c7b74;
+    --accent: #222221;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 12%);
-    --input: oklch(1 0 0 / 18%);
-    --ring: oklch(0.708 0 0);
+    --badge: #191918;
+    --badge-foreground: #b5b3ad;
+    --badge-border: #3b3a37;
+    --border: #3b3a37;
+    --ring: #7c7b74;
 }
 
 /* --primary para texto: mesmo matiz, com a luminosidade que garante contraste em cada tema. */
@@ -77,16 +84,17 @@
 /*
  * Cor da trilha: troca o --primary de tudo que estiver dentro do elemento.
  * O par cor/texto de cada uma tem contraste mínimo de 4,5:1.
+ * red, teal e blue são as cores de marca do Laravel, do Forge e do Cloud.
  */
 [data-trail-color="neutral"] { --primary-text: var(--primary); --primary: var(--primary-neutral); --primary-foreground: var(--primary-neutral-foreground); }
-[data-trail-color="red"] { --primary: var(--color-red-600); --primary-foreground: var(--color-white); }
+[data-trail-color="red"] { --primary-text: var(--primary); --primary: #f53003; --primary-foreground: var(--color-neutral-950); }
 [data-trail-color="orange"] { --primary: var(--color-orange-500); --primary-foreground: var(--color-neutral-950); }
 [data-trail-color="amber"] { --primary: var(--color-amber-400); --primary-foreground: var(--color-neutral-950); }
 [data-trail-color="lime"] { --primary: var(--color-lime-500); --primary-foreground: var(--color-neutral-950); }
 [data-trail-color="green"] { --primary: var(--color-green-500); --primary-foreground: var(--color-neutral-950); }
-[data-trail-color="teal"] { --primary: var(--color-teal-500); --primary-foreground: var(--color-neutral-950); }
+[data-trail-color="teal"] { --primary: #18b69b; --primary-foreground: var(--color-neutral-950); }
 [data-trail-color="sky"] { --primary: var(--color-sky-500); --primary-foreground: var(--color-neutral-950); }
-[data-trail-color="blue"] { --primary: var(--color-blue-600); --primary-foreground: var(--color-white); }
+[data-trail-color="blue"] { --primary: #0057ff; --primary-foreground: var(--color-white); }
 [data-trail-color="violet"] { --primary: var(--color-violet-600); --primary-foreground: var(--color-white); }
 [data-trail-color="fuchsia"] { --primary: var(--color-fuchsia-600); --primary-foreground: var(--color-white); }
 [data-trail-color="pink"] { --primary: var(--color-pink-600); --primary-foreground: var(--color-white); }
@@ -96,7 +104,9 @@
     --font-sans: var(--font-sans);
     --font-heading: var(--font-sans);
     --container-frame: 81rem;
-    --container-home: 73.5rem;
+    --container-home: 70.5rem;
+    --spacing-header: var(--header-height);
+    --spacing-course-bar: calc(var(--header-height) + 3.5rem);
     --font-mono: var(--font-mono);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -113,6 +123,9 @@
     --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
+    --color-badge: var(--badge);
+    --color-badge-foreground: var(--badge-foreground);
+    --color-badge-border: var(--badge-border);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
     --color-accent-foreground: var(--accent-foreground);

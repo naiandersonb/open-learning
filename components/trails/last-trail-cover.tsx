@@ -1,48 +1,73 @@
-import { ArrowRightIcon } from "lucide-react"
-import Link from "next/link"
+import { ChevronRightIcon } from "lucide-react"
 
-import { buttonVariants } from "@/components/ui/button"
+import BackgroundPaths from "@/components/kokonutui/background-paths"
+import SlideTextButton from "@/components/kokonutui/slide-text-button"
+import { Badge } from "@/components/ui/badge"
+import type { TrailSummary } from "@/lib/trails/repository"
+import { cn } from "@/lib/utils"
 
-const RING_RADII = [84, 138, 192, 246, 299]
+/** Linhas discretas sob o texto, que fica à esquerda, e plenas à direita dele. */
+const LINES_MASK =
+  "linear-gradient(to right, rgb(0 0 0 / 0.25) 34rem, #000 46rem)"
 
 export function LastTrailCover({
   trail,
   viewed,
 }: {
-  trail: { id: string; title: string }
+  trail: Pick<TrailSummary, "id" | "title" | "description" | "color">
   viewed: boolean
 }) {
   return (
     <section
       aria-label="Continuar estudando"
-      className="relative flex min-h-75 flex-col items-start justify-between gap-10 overflow-hidden border bg-card p-6 sm:p-10"
+      data-trail-color={trail.color}
+      className="mx-4 mb-5.75 overflow-hidden rounded-lg border sm:mx-4.5"
     >
-      <svg
-        aria-hidden
-        viewBox="0 0 300 300"
-        fill="none"
-        strokeWidth={1.5}
-        className="absolute right-0 bottom-0 w-[42%] max-w-75 stroke-border"
+      <BackgroundPaths
+        mask={LINES_MASK}
+        className="min-h-69.5 flex-col items-start justify-start bg-card px-4 pt-4.25 pb-4.75 text-foreground dark:bg-card dark:text-foreground [&_canvas]:text-primary"
       >
-        {RING_RADII.map((radius) => (
-          <circle key={radius} cx={300} cy={300} r={radius} />
-        ))}
-      </svg>
-      <div className="relative grid gap-2">
-        <p className="text-sm text-muted-foreground">
+        <Badge className="relative">
           {viewed ? "Última trilha vista" : "Última trilha atualizada"}
-        </p>
-        <h2 className="text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-balance wrap-anywhere">
+        </Badge>
+        <h2 className="relative mt-3 max-w-2xl text-2xl leading-tight font-bold text-balance wrap-anywhere sm:text-[2rem]">
           {trail.title}
         </h2>
-      </div>
-      <Link
-        href={`/trilhas/${trail.id}`}
-        className={buttonVariants({ size: "xl", className: "relative" })}
-      >
-        Continuar
-        <ArrowRightIcon data-icon="inline-end" aria-hidden />
-      </Link>
+        {trail.description && (
+          <p className="relative mt-1 line-clamp-4 max-w-135 leading-5 text-muted-foreground">
+            {trail.description}
+          </p>
+        )}
+        <div className="relative mt-auto pt-8">
+          <ContinueButton href={`/trilhas/${trail.id}`} />
+        </div>
+      </BackgroundPaths>
     </section>
+  )
+}
+
+/** Neutro em repouso; no hover, a cor da trilha sobe junto com o texto. */
+function ContinueButton({ href }: { href: string }) {
+  const label = (
+    <>
+      Continuar
+      <ChevronRightIcon className="size-4" aria-hidden />
+    </>
+  )
+
+  return (
+    <SlideTextButton
+      href={href}
+      text={label}
+      hoverText={
+        <span className="flex items-center gap-2 text-primary-foreground">
+          {label}
+        </span>
+      }
+      className={cn(
+        "isolate min-w-39 bg-(--primary-neutral) px-7 text-sm font-bold tracking-normal text-(--primary-neutral-foreground) hover:bg-(--primary-neutral) md:min-w-39",
+        "before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-primary before:transition-transform before:duration-200 before:ease-[cubic-bezier(0.77,0,0.175,1)] hover:before:translate-y-0 focus-visible:before:translate-y-0 motion-reduce:before:transition-none"
+      )}
+    />
   )
 }

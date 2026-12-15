@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google"
+import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google"
 
-import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import "./globals.css"
 
-const instrumentSans = Instrument_Sans({
+const primaryFont = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
+  // weight: ["300", "400", "500", "700"],
 })
 
 const plexMono = IBM_Plex_Mono({
@@ -17,7 +18,7 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: { default: "Open Learning", template: "%s · Open Learning" },
+  title: { default: "Feynly", template: "%s · Feynly" },
   description: "Organize suas trilhas de estudo em módulos e aulas.",
 }
 
@@ -33,7 +34,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         "font-sans",
-        instrumentSans.variable,
+        primaryFont.variable,
         plexMono.variable
       )}
     >

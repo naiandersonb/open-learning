@@ -3,7 +3,6 @@ import { cookies } from "next/headers"
 
 import { LastTrailCover } from "@/components/trails/last-trail-cover"
 import { TrailsBrowser } from "@/components/trails/trails-browser"
-import { UserAvatar } from "@/components/user-avatar"
 import { requireUser } from "@/lib/auth/session"
 import { LAST_TRAIL_COOKIE, lastTrail } from "@/lib/trails/last-viewed"
 import { listTrailSummaries } from "@/lib/trails/repository"
@@ -19,21 +18,14 @@ export default async function MyTrailsPage() {
   )
 
   return (
-    <main className="mx-auto w-full max-w-home flex-1 px-4 py-10 sm:px-6 sm:py-12">
-      <div className="mb-10 flex items-center gap-4">
-        <UserAvatar name={user.name || user.email} />
-        <p className="min-w-0 leading-tight text-muted-foreground">
-          Bem-vindo(a) de volta,
-          <span className="block truncate text-2xl font-semibold tracking-tight text-foreground">
-            {user.name || user.email}
-          </span>
-        </p>
-      </div>
-      {last && (
-        <div className="mb-10">
-          <LastTrailCover trail={last.trail} viewed={last.viewed} />
-        </div>
-      )}
+    <main className="mx-auto w-full max-w-home flex-1 sm:border-x">
+      <p className="px-4 pt-13.75 pb-8 leading-5 sm:px-7.25">
+        Bem-vindo de volta,
+        <span className="mt-px block truncate text-2xl font-bold">
+          {user.name || user.email}
+        </span>
+      </p>
+      {last && <LastTrailCover trail={last.trail} viewed={last.viewed} />}
       <TrailsBrowser trails={trails} />
     </main>
   )

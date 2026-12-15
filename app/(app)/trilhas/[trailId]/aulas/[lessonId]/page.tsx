@@ -126,7 +126,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         </article>
       </main>
       {headings.length > 0 && (
-        <aside className="sticky top-30 hidden h-fit w-60 shrink-0 px-6 py-12 xl:block">
+        <aside className="sticky top-course-bar hidden h-fit w-60 shrink-0 px-6 py-12 xl:block">
           <LessonToc headings={headings} />
         </aside>
       )}

@@ -1,4 +1,4 @@
-# Open Learning
+# Feynly
 
 Organizador pessoal de estudos: trilhas divididas em módulos, módulos divididos em aulas. O conteúdo da aula é escrito no editor [Tiptap](https://tiptap.dev/docs) e aceita texto formatado, vídeos do YouTube, exemplos de código com realce e links.
 
@@ -48,11 +48,15 @@ npm run dev
 
 ## Design system
 
-- **Cores:** os tokens ficam em `app/globals.css`, em escala de cinza, no padrão do shadcn. Vermelho só aparece em erro e exclusão.
-- **Cor da trilha:** escolhida ao criar ou editar a trilha, entre as 12 de `lib/trails/colors.ts`. O atributo `data-trail-color` troca `--primary` dentro do elemento, então use `bg-primary` e `text-primary-foreground` para o que deve seguir a trilha. Em texto colorido, use `text-primary-text`, que mantém o contraste. Para incluir uma cor, adicione em `lib/trails/colors.ts` e em `app/globals.css`.
-- **Formas:** botões, campos e avatares são arredondados; cards, diálogos e menus têm canto reto.
+- **Cores:** os tokens ficam em `app/globals.css`, no padrão do shadcn, com a paleta do [laravel.com](https://laravel.com): a escala `sand` clara no tema claro e a escura no tema escuro.
+- **Cor da trilha:** escolhida ao criar ou editar a trilha, entre as 12 de `lib/trails/colors.ts`. O atributo `data-trail-color` troca `--primary` dentro do elemento, então use `bg-primary` e `text-primary-foreground` para o que deve seguir a trilha. Em texto colorido, use `text-primary-text`, que mantém o contraste. Vermelho, turquesa e azul são as cores do Laravel, do Forge e do Cloud. Para incluir uma cor, adicione em `lib/trails/colors.ts` e em `app/globals.css`.
+- **Formas:** botões, campos, cards, diálogos e menus têm raio de 4px (`--radius`); avatares são redondos.
 - **Anéis de progresso:** `components/trails/progress-rings.tsx` desenha um anel por módulo e um trecho por aula, no cabeçalho da trilha. Módulos com muitas aulas agrupam aulas no mesmo trecho; a conta fica em `lib/trails/ring-geometry.ts`.
-- **Card com líquido:** `components/trails/liquid-fill.tsx` enche o card da home até o percentual concluído e ondula sob o mouse. A simulação fica em `components/trails/liquid-surface.ts`, adaptada do [Liquid Gauge](https://kokonutui.com/docs/cards/liquid-gauge) da Kokonut UI (MIT). Os riscos na lateral marcam o fim de cada módulo.
+- **Fonte:** Plus Jakarta Sans em tudo; IBM Plex Mono no código.
+- **Badge:** `components/ui/badge.tsx` segue o `docs-badge` do laravel.com.
+- **Fundo da capa:** `components/kokonutui/background-paths.tsx`, o [Background Paths](https://kokonutui.com/docs/backgrounds/background-paths) da Kokonut UI (MIT), com as linhas na cor da trilha. A prop `mask`, acrescentada aqui, suaviza as linhas atrás do texto.
+- **Botão com texto deslizante:** `components/kokonutui/slide-text-button.tsx`, o [Slide Text Button](https://kokonutui.com/docs/buttons/slide-text-button) da Kokonut UI (MIT) com as cores do tema, na capa da home.
+- **Home:** o layout é o mesmo nos dois temas; use `dark:` só para cor.
 - **Conteúdo da trilha:** em tela grande é a barra lateral de `components/course/course-shell.tsx`; em tela pequena, o drawer de `components/course/course-drawer.tsx`, que abre pela esquerda e fecha arrastando. Os dois usam a curva `ease-drawer`, do [Smooth Drawer](https://kokonutui.com/docs/navigation/smooth-drawer) da Kokonut UI (MIT).
 - **Anéis decorativos:** `components/rings.tsx` pinta `public/rings.svg` com o `--primary` do contexto, no login e na lista vazia.
 - **Última trilha vista:** a capa da home lê o cookie `ultima-trilha`, gravado ao abrir uma trilha. Vale por navegador; sem ele, aparece a trilha atualizada por último.
