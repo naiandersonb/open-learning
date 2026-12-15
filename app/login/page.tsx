@@ -15,8 +15,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (await getCurrentUser()) redirect("/")
 
   const { error } = await searchParams
+  // O Neon Auth só junta contas sozinho quando o e-mail já foi verificado.
+  const linkGoogle = error === "account_not_linked"
   const googleError =
-    typeof error === "string" ? describeGoogleCallbackError(error) : undefined
+    typeof error === "string" && !linkGoogle
+      ? describeGoogleCallbackError(error)
+      : undefined
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -28,7 +32,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <LoginIllustration />
         <div className="flex items-center px-6 py-16 sm:px-14">
           <div className="mx-auto w-full max-w-md">
-            <LoginForm googleError={googleError} />
+            <LoginForm googleError={googleError} linkGoogle={linkGoogle} />
           </div>
         </div>
       </main>

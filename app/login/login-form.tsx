@@ -12,13 +12,19 @@ import { GoogleSignIn } from "./google-sign-in"
 
 type Mode = "sign-in" | "sign-up"
 
-export function LoginForm({ googleError }: { googleError?: string }) {
+type LoginFormProps = {
+  googleError?: string
+  /** Entrar com a senha também conecta o Google à conta. */
+  linkGoogle?: boolean
+}
+
+export function LoginForm({ googleError, linkGoogle = false }: LoginFormProps) {
   const [mode, setMode] = useState<Mode>("sign-in")
   const isSignIn = mode === "sign-in"
 
   return (
     <div className="grid gap-6">
-      {isSignIn ? <SignInForm /> : <SignUpForm />}
+      {isSignIn ? <SignInForm linkGoogle={linkGoogle} /> : <SignUpForm />}
       <div className="flex items-center gap-3 text-sm text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
         ou
       </div>
@@ -37,10 +43,16 @@ export function LoginForm({ googleError }: { googleError?: string }) {
   )
 }
 
-function SignInForm() {
+function SignInForm({ linkGoogle }: { linkGoogle: boolean }) {
   const [state, formAction, isPending] = useActionState(
     signInAction,
-    initialFormState
+    linkGoogle
+      ? {
+          ...initialFormState,
+          message:
+            "Você já tem uma conta com este e-mail. Entre com sua senha para conectar o Google a ela.",
+        }
+      : initialFormState
   )
 
   return (
@@ -51,6 +63,7 @@ function SignInForm() {
         </h1>
         <p className="text-muted-foreground">Acesse suas trilhas de estudo.</p>
       </div>
+      {linkGoogle && <input type="hidden" name="linkGoogle" value="true" />}
       <FormField
         label="E-mail"
         name="email"
@@ -70,7 +83,11 @@ function SignInForm() {
       />
       <FormMessage state={state} />
       <Button type="submit" disabled={isPending} className="w-full">
-        {isPending ? "Entrando…" : "Entrar"}
+        {isPending
+          ? "Entrando…"
+          : linkGoogle
+            ? "Entrar e conectar o Google"
+            : "Entrar"}
       </Button>
     </form>
   )
