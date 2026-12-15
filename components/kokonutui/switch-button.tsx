@@ -24,6 +24,8 @@ type Theme = "light" | "dark"
 
 interface SwitchButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "sm" | "default" | "lg"
+  /** Replaces the sun and moon icon. */
+  icon?: React.ReactNode
   /** Shows "Light" or "Dark" next to the icon. */
   showLabel?: boolean
   /**
@@ -199,6 +201,7 @@ function revealFrom(button: HTMLElement, apply: () => void) {
 export default function SwitchButton({
   className,
   size = "default",
+  icon,
   showLabel = true,
   theme,
   onThemeChange,
@@ -279,51 +282,53 @@ export default function SwitchButton({
       {...props}
       onClick={handleClick}
     >
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none shrink-0 overflow-visible"
-        fill="none"
-        height={sizing.icon}
-        ref={iconRef}
-        viewBox="0 0 24 24"
-        width={sizing.icon}
-      >
-        <mask id={maskId}>
-          <rect fill="white" height="32" width="32" x="-4" y="-4" />
-          <circle
-            className="translate-x-[10px] -translate-y-[10px] dark:translate-x-0 dark:translate-y-0"
-            cx="17"
-            cy="7"
-            data-part="bite"
-            fill="black"
-            r="7.5"
-          />
-        </mask>
-        <g mask={`url(#${maskId})`}>
-          <circle
-            className="origin-[12px_12px] [transform-box:view-box] dark:scale-[1.8]"
-            cx="12"
-            cy="12"
-            data-part="disc"
-            fill="currentColor"
-            r="4.75"
-          />
-        </g>
-        <g stroke="currentColor" strokeLinecap="round" strokeWidth="2">
-          {RAYS.map((ray, index) => (
-            <line
-              className="origin-[12px_12px] [transform-box:view-box] dark:scale-50 dark:opacity-0"
-              data-index={index}
-              data-part="ray"
-              key={ray.deg}
-              x1={ray.from.x}
-              x2={ray.to.x}
-              y1={ray.from.y}
-              y2={ray.to.y}
+      {icon ?? (
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none shrink-0 overflow-visible"
+          fill="none"
+          height={sizing.icon}
+          ref={iconRef}
+          viewBox="0 0 24 24"
+          width={sizing.icon}
+        >
+          <mask id={maskId}>
+            <rect fill="white" height="32" width="32" x="-4" y="-4" />
+            <circle
+              className="translate-x-[10px] -translate-y-[10px] dark:translate-x-0 dark:translate-y-0"
+              cx="17"
+              cy="7"
+              data-part="bite"
+              fill="black"
+              r="7.5"
             />
-          ))}
-        </g>
-      </svg>
+          </mask>
+          <g mask={`url(#${maskId})`}>
+            <circle
+              className="origin-[12px_12px] [transform-box:view-box] dark:scale-[1.8]"
+              cx="12"
+              cy="12"
+              data-part="disc"
+              fill="currentColor"
+              r="4.75"
+            />
+          </g>
+          <g stroke="currentColor" strokeLinecap="round" strokeWidth="2">
+            {RAYS.map((ray, index) => (
+              <line
+                className="origin-[12px_12px] [transform-box:view-box] dark:scale-50 dark:opacity-0"
+                data-index={index}
+                data-part="ray"
+                key={ray.deg}
+                x1={ray.from.x}
+                x2={ray.to.x}
+                y1={ray.from.y}
+                y2={ray.to.y}
+              />
+            ))}
+          </g>
+        </svg>
+      )}
       {showLabel && (
         <span aria-hidden="true" className="grid leading-none" ref={labelRef}>
           <span

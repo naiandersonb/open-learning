@@ -3,13 +3,16 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { UserMenu } from "@/components/user-menu"
 import type { CurrentUser } from "@/lib/auth/session"
 
+/** Acompanha a largura da página: a da home ou, dentro de uma trilha, a do `CourseShell`. */
 export function AppHeader({ user }: { user: CurrentUser }) {
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background px-4 sm:px-6">
-      <BrandMark />
-      <div className="flex items-center gap-2 sm:gap-3">
-        <ThemeToggle />
-        <UserMenu name={user.name} email={user.email} />
+    <header className="sticky top-0 z-40 bg-background">
+      <div className="mx-auto flex h-header w-full max-w-home items-center justify-between border-b px-4 pt-0.5 group-has-data-[slot=course-shell]/app:max-w-frame sm:pl-7.5 dark:sm:pl-4">
+        <BrandMark />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+          <UserMenu name={user.name} email={user.email} />
+        </div>
       </div>
     </header>
   )

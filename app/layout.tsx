@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google"
+import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
-const instrumentSans = Instrument_Sans({
+const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
 })
@@ -17,7 +17,7 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: { default: "Open Learning", template: "%s · Open Learning" },
+  title: { default: "Feynly", template: "%s · Feynly" },
   description: "Organize suas trilhas de estudo em módulos e aulas.",
 }
 
@@ -33,7 +33,7 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         "font-sans",
-        instrumentSans.variable,
+        jakartaSans.variable,
         plexMono.variable
       )}
     >

@@ -85,7 +85,7 @@ export function EditorToolbar({ editor }: { editor: Editor }) {
     <div
       role="toolbar"
       aria-label="Formatação"
-      className="sticky top-30 z-20 flex flex-wrap items-center gap-0.5 border-b bg-accent px-2 py-1.5"
+      className="sticky top-course-bar z-20 flex flex-wrap items-center gap-0.5 border-b bg-accent px-2 py-1.5"
     >
       <ToolbarButton
         label="Negrito"

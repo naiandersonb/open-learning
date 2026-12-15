@@ -1,7 +1,7 @@
 # Especificação do produto — Organizador de estudos para desenvolvedores
 
 **Status:** escopo do MVP definido; decisões técnicas pendentes  
-**Nome do produto:** em aberto  
+**Nome do produto:** Feynly, em analogia a Feynman  
 **Público inicial:** uso pessoal por uma pessoa desenvolvedora  
 **Stack escolhida:** Next.js + TypeScript
 

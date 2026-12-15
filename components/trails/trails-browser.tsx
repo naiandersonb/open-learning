@@ -18,7 +18,7 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
 
   if (trails.length === 0) {
     return (
-      <section className="relative grid justify-items-start gap-4 overflow-hidden border bg-card px-6 pt-52 pb-10 sm:px-10">
+      <section className="relative grid justify-items-start gap-4 overflow-hidden border-y bg-card px-6 pt-52 pb-10 sm:px-10">
         <Rings className="-top-44 -left-44 size-88" />
         <h1 className="text-2xl font-semibold tracking-tight">
           Nenhuma trilha ainda
@@ -33,37 +33,44 @@ export function TrailsBrowser({ trails }: { trails: TrailSummary[] }) {
   }
 
   return (
-    <section className="grid gap-7">
-      <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-        <h1 className="mr-auto text-2xl font-semibold tracking-tight">
+    <section className="-mx-px border-y bg-background pb-5.75 dark:mx-0 dark:border-y-0 dark:bg-transparent">
+      <div className="flex flex-wrap items-center gap-3 px-4 py-9.5 sm:pr-9.75 sm:pl-10.25 dark:pt-17.5 dark:pb-8.25 dark:sm:pr-9.25 dark:sm:pl-7.25">
+        <h1 className="mr-auto text-2xl font-bold dark:md:translate-y-3.25">
           Minhas trilhas
         </h1>
-        <label className="relative order-last flex w-full items-center md:order-none md:w-96">
+        <label className="relative order-last flex w-full items-center md:order-none md:w-85.5">
           <span className="sr-only">Buscar nas minhas trilhas</span>
           <Input
             type="search"
             placeholder="Buscar nas minhas trilhas"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="h-12 pr-12 md:text-base"
+            className="pr-12 pl-3.75"
           />
           <SearchIcon
-            className="pointer-events-none absolute right-4 size-5"
+            className="pointer-events-none absolute right-3.75 size-5.5 dark:text-muted-foreground"
+            strokeWidth={1.9}
             aria-hidden
           />
         </label>
         <NewTrailButton />
       </div>
       {visibleTrails.length > 0 ? (
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-6">
+        <ul className="grid md:grid-cols-2 dark:gap-px">
           {visibleTrails.map((trail) => (
-            <li key={trail.id} className="flex min-w-0">
+            <li
+              key={trail.id}
+              className="flex min-w-0 p-1.5 ring-border dark:pt-2.25 dark:pr-1.25 dark:pb-2 dark:ring-1"
+            >
               <TrailCard trail={trail} />
             </li>
           ))}
         </ul>
       ) : (
-        <p role="status" className="py-12 text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="px-4 py-12 text-sm text-muted-foreground sm:px-7.5"
+        >
           Nenhuma trilha encontrada para “{deferredQuery}”.
         </p>
       )}

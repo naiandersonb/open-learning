@@ -8,7 +8,10 @@ import { NewModuleButton } from "@/components/course/new-module-button"
 import { ModuleRing } from "@/components/trails/module-ring"
 import { ProgressRings } from "@/components/trails/progress-rings"
 import { requireUser } from "@/lib/auth/session"
-import { completedLessonsLabel } from "@/lib/trails/labels"
+import {
+  completedLessonsLabel,
+  completedLessonsSentence,
+} from "@/lib/trails/labels"
 import { moduleProgress, outlineProgress } from "@/lib/trails/progress"
 import { getTrailOutline } from "@/lib/trails/repository"
 
@@ -44,9 +47,7 @@ export default async function TrailPage({
             </p>
           )}
           <p className="text-sm font-medium">
-            {completedLessonsLabel(progress)}
-            {progress.total > 0 &&
-              (progress.total === 1 ? " concluída" : " concluídas")}
+            {completedLessonsSentence(progress)}
           </p>
         </div>
         <ProgressRings

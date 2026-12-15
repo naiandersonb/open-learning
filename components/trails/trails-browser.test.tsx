@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { createTrailAction } from "@/lib/trails/actions"
 import type { TrailSummary } from "@/lib/trails/repository"
@@ -31,14 +31,6 @@ const trail = (
   })),
 })
 
-// O card repete o texto dentro do líquido; a cópia fica fora da leitura de tela.
-const ignoreSubmerged = { ignore: "[aria-hidden] *" }
-
-beforeEach(() => {
-  // O jsdom não implementa matchMedia. Movimento reduzido deixa o líquido parado.
-  vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, query }))
-})
-
 describe("TrailsBrowser", () => {
   it("mostra estado vazio com ação para criar a primeira trilha", () => {
     render(<TrailsBrowser trails={[]} />)
@@ -58,8 +50,8 @@ describe("TrailsBrowser", () => {
       "href",
       "/trilhas/1"
     )
-    expect(screen.getAllByText("2 módulos", ignoreSubmerged)).toHaveLength(2)
-    expect(screen.getAllByText("0 de 4 aulas", ignoreSubmerged)).toHaveLength(2)
+    expect(screen.getAllByText("02 módulos")).toHaveLength(2)
+    expect(screen.getAllByText("04 aulas")).toHaveLength(2)
     expect(
       screen.getByRole("button", { name: /nova trilha/i })
     ).toBeInTheDocument()
@@ -68,10 +60,10 @@ describe("TrailsBrowser", () => {
   it("mostra o progresso de cada trilha", () => {
     render(<TrailsBrowser trails={[trail("1", "React", null, 3)]} />)
 
-    expect(screen.getByText("75", ignoreSubmerged)).toBeInTheDocument()
     expect(
-      screen.getByText("3 de 4 aulas", ignoreSubmerged)
-    ).toBeInTheDocument()
+      screen.getByRole("progressbar", { name: "3 de 4 aulas concluídas" })
+    ).toHaveAttribute("aria-valuenow", "75")
+    expect(screen.getByText("75%")).toBeInTheDocument()
   })
 
   it("filtra pela busca e avisa quando nada é encontrado", async () => {

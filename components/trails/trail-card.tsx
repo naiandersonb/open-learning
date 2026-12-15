@@ -1,89 +1,73 @@
 import Link from "next/link"
 
-import { completedLessonsLabel, moduleCountLabel } from "@/lib/trails/labels"
-import { moduleEndPercents, outlineProgress } from "@/lib/trails/progress"
+import { Progress, ProgressLabel } from "@/components/ui/progress"
+import {
+  completedLessonsSentence,
+  lessonCountLabel,
+  moduleCountLabel,
+} from "@/lib/trails/labels"
+import { outlineProgress } from "@/lib/trails/progress"
 import type { TrailSummary } from "@/lib/trails/repository"
-import { cn } from "@/lib/utils"
 
-import { LiquidFill } from "./liquid-fill"
 import { TrailActionsMenu } from "./trail-actions-menu"
 import { TrailColorScope } from "./trail-color-scope"
 
-/** A partir daqui o líquido cobre o botão de ações, no topo do card. */
-const MENU_SUBMERGED_AT = 92
+const TAG_DIGITS = 2
 
 export function TrailCard({ trail }: { trail: TrailSummary }) {
-  const { percent } = outlineProgress(trail)
+  const progress = outlineProgress(trail)
 
   return (
     <TrailColorScope color={trail.color} className="flex w-full min-w-0">
-      <LiquidFill
-        value={percent}
-        submerged={<TrailCardContent trail={trail} submerged />}
-        className="h-82 w-full min-w-0 border bg-card transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:border-foreground/30"
-      >
-        <TrailCardContent trail={trail} />
+      <article className="group/card relative flex w-full min-w-0 flex-col rounded-lg border bg-card transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:border-foreground/30">
+        <div className="flex flex-1 flex-col pt-5.75 pr-3 pb-2.5 pl-3.75">
+          <h2 className="mr-8 line-clamp-2 text-lg leading-6 font-bold">
+            <Link
+              href={`/trilhas/${trail.id}`}
+              className="outline-none after:absolute after:inset-0 after:z-10"
+            >
+              {trail.title}
+            </Link>
+          </h2>
+          {trail.description && (
+            <p className="mt-1 line-clamp-3 max-w-120 text-sm leading-4.5 text-muted-foreground">
+              {trail.description}
+            </p>
+          )}
+          <Progress
+            value={progress.percent}
+            className="mt-auto justify-between gap-x-3 gap-y-1.75 pt-7.25 [&_[data-slot=progress-indicator]]:rounded-full [&_[data-slot=progress-track]]:h-1.25 [&_[data-slot=progress-track]]:bg-primary/23"
+          >
+            <ProgressLabel className="text-sm leading-4.5">
+              {completedLessonsSentence(progress)}
+            </ProgressLabel>
+            <span
+              aria-hidden
+              className="pr-3 text-sm leading-4.5 text-muted-foreground"
+            >
+              {progress.percent}%
+            </span>
+          </Progress>
+        </div>
+        <div className="flex gap-1.5 border-t px-3.75 pt-1.75 pb-2.25 dark:pt-2 dark:pb-2">
+          <TrailTag>
+            {moduleCountLabel(trail.modules.length, TAG_DIGITS)}
+          </TrailTag>
+          <TrailTag>{lessonCountLabel(progress.total, TAG_DIGITS)}</TrailTag>
+        </div>
         <TrailActionsMenu
           trail={trail}
-          className={cn(
-            "absolute top-2 right-2 z-20",
-            percent >= MENU_SUBMERGED_AT &&
-              "text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground aria-expanded:bg-primary-foreground/15 aria-expanded:text-primary-foreground dark:hover:bg-primary-foreground/15"
-          )}
+          className="absolute top-2 right-2 z-20 text-muted-foreground opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100"
         />
-      </LiquidFill>
+      </article>
     </TrailColorScope>
   )
 }
 
-/** Desenhado duas vezes, fora e dentro do líquido: as duas versões precisam ocupar o mesmo lugar. */
-function TrailCardContent({
-  trail,
-  submerged = false,
-}: {
-  trail: TrailSummary
-  submerged?: boolean
-}) {
-  const progress = outlineProgress(trail)
-  const mutedText = submerged ? undefined : "text-muted-foreground"
-
+function TrailTag({ children }: { children: React.ReactNode }) {
   return (
-    <div className="absolute inset-0 flex flex-col p-4 text-[0.8125rem]">
-      <h2 className="mr-8 line-clamp-2 text-lg leading-snug font-semibold tracking-tight">
-        {submerged ? (
-          trail.title
-        ) : (
-          <Link
-            href={`/trilhas/${trail.id}`}
-            className="outline-none after:absolute after:inset-0 after:z-10"
-          >
-            {trail.title}
-          </Link>
-        )}
-      </h2>
-      <p className="mt-2.5 text-6xl leading-none font-semibold tracking-[-0.04em] tabular-nums">
-        {progress.percent}
-        <span className="ml-0.5 text-[1.75rem] font-medium tracking-normal">
-          %
-        </span>
-      </p>
-      <p className="mt-2 font-medium">{completedLessonsLabel(progress)}</p>
-      {trail.description && (
-        <p className={cn("mt-auto line-clamp-2", mutedText)}>
-          {trail.description}
-        </p>
-      )}
-      <p className={trail.description ? "mt-1.5" : "mt-auto"}>
-        {moduleCountLabel(trail.modules.length)}
-      </p>
-      {moduleEndPercents(trail.modules).map((percent) => (
-        <span
-          key={percent}
-          aria-hidden
-          className="absolute right-0 h-px w-2.5 bg-current opacity-45"
-          style={{ top: `${100 - percent}%` }}
-        />
-      ))}
-    </div>
+    <span className="rounded-lg border px-1.5 text-[0.625rem] leading-4 font-medium text-primary-text uppercase">
+      {children}
+    </span>
   )
 }

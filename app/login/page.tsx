@@ -15,7 +15,7 @@ export default async function LoginPage() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="flex h-16 items-center justify-between border-b px-4 sm:px-6">
+      <header className="flex h-header items-center justify-between border-b px-4 sm:px-6">
         <BrandMark />
         <ThemeToggle />
       </header>
