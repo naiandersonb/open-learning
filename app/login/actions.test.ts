@@ -3,19 +3,23 @@ import { describe, expect, it, vi } from "vitest"
 import { initialFormState } from "@/lib/form-state"
 
 const auth = vi.hoisted(() => ({
-  signIn: { email: vi.fn() },
+  signIn: { email: vi.fn(), social: vi.fn() },
   signUp: { email: vi.fn() },
   signOut: vi.fn(),
 }))
 
 vi.mock("@/lib/auth/server", () => ({ auth }))
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ origin: "https://feynly.test" }),
+}))
 vi.mock("next/navigation", () => ({
   redirect: vi.fn((url: string) => {
     throw new Error(`REDIRECT:${url}`)
   }),
 }))
 
-const { signInAction, signUpAction } = await import("./actions")
+const { signInAction, signInWithGoogleAction, signUpAction } =
+  await import("./actions")
 
 function form(fields: Record<string, string>) {
   const data = new FormData()
@@ -96,5 +100,35 @@ describe("signUpAction", () => {
     )
 
     expect(state.message).toBe("Já existe uma conta com este e-mail.")
+  })
+})
+
+describe("signInWithGoogleAction", () => {
+  it("leva ao Google com os retornos no endereço do app", async () => {
+    auth.signIn.social.mockResolvedValue({
+      data: { url: "https://neon.test/init" },
+      error: null,
+    })
+
+    await expect(signInWithGoogleAction()).rejects.toThrow(
+      "REDIRECT:https://neon.test/init"
+    )
+    expect(auth.signIn.social).toHaveBeenCalledWith({
+      provider: "google",
+      callbackURL: "https://feynly.test/",
+      errorCallbackURL: "https://feynly.test/login",
+    })
+  })
+
+  it("mostra mensagem quando o Neon Auth recusa", async () => {
+    auth.signIn.social.mockResolvedValue({
+      data: null,
+      error: { status: 400, code: "PROVIDER_NOT_SUPPORTED" },
+    })
+
+    expect(await signInWithGoogleAction()).toEqual({
+      status: "error",
+      message: "Não foi possível entrar agora. Tente de novo.",
+    })
   })
 })

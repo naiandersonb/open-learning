@@ -1,5 +1,6 @@
 "use server"
 
+import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import { describeAuthFailure } from "@/lib/auth/errors"
@@ -47,6 +48,23 @@ export async function signUpAction(
   }
 
   redirect("/")
+}
+
+export async function signInWithGoogleAction(): Promise<FormState> {
+  // O Neon Auth fica em outro domínio: os retornos precisam ser absolutos.
+  const origin = (await headers()).get("origin") ?? undefined
+
+  const { data, error } = await auth.signIn.social({
+    provider: "google",
+    // O proxy troca o código do retorno pela sessão, mas não roda em /login.
+    callbackURL: new URL("/", origin).href,
+    errorCallbackURL: new URL("/login", origin).href,
+  })
+  if (error || !data.url) {
+    return { status: "error", message: describeAuthFailure(error ?? {}) }
+  }
+
+  redirect(data.url)
 }
 
 export async function signOutAction() {

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 
 import { BrandMark } from "@/components/brand-mark"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { describeGoogleCallbackError } from "@/lib/auth/errors"
 import { getCurrentUser } from "@/lib/auth/session"
 
 import { LoginForm } from "./login-form"
@@ -10,8 +11,12 @@ import { LoginIllustration } from "./login-illustration"
 
 export const metadata: Metadata = { title: "Entrar" }
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (await getCurrentUser()) redirect("/")
+
+  const { error } = await searchParams
+  const googleError =
+    typeof error === "string" ? describeGoogleCallbackError(error) : undefined
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -23,7 +28,7 @@ export default async function LoginPage() {
         <LoginIllustration />
         <div className="flex items-center px-6 py-16 sm:px-14">
           <div className="mx-auto w-full max-w-md">
-            <LoginForm />
+            <LoginForm googleError={googleError} />
           </div>
         </div>
       </main>
