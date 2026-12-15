@@ -10,6 +10,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { initialFormState, type FormState } from "@/lib/form-state"
 import { emptyLessonDocument, type LessonDocument } from "@/lib/lessons/content"
 import { saveLessonAction } from "@/lib/trails/actions"
+import { cn } from "@/lib/utils"
 
 import { EditorToolbar } from "./editor-toolbar"
 import { lessonExtensions } from "./lesson-extensions"
@@ -77,7 +78,7 @@ export function LessonEditor({ lesson, viewHref }: LessonEditorProps) {
             name="title"
             value={title}
             maxLength={120}
-            className="h-14 font-heading text-3xl font-medium tracking-tight md:text-3xl"
+            className="h-14 px-5 font-heading text-2xl font-semibold tracking-tight md:text-2xl"
             onChange={(event) => {
               setTitle(event.target.value)
               setDirty(true)
@@ -86,15 +87,12 @@ export function LessonEditor({ lesson, viewHref }: LessonEditorProps) {
           />
         </div>
         <div className="flex items-center gap-2">
-          <span
-            className="font-mono text-xs text-muted-foreground"
-            aria-live="polite"
-          >
+          <span className="text-xs text-muted-foreground" aria-live="polite">
             {dirty ? "Alterações não salvas" : ""}
           </span>
           <Link
             href={viewHref}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
           >
             Ver aula
           </Link>
@@ -104,7 +102,7 @@ export function LessonEditor({ lesson, viewHref }: LessonEditorProps) {
         </div>
       </div>
       <FormMessage state={state} />
-      <div className="border border-foreground/80 bg-card">
+      <div className="border bg-card">
         {editor ? (
           <>
             <EditorToolbar editor={editor} />
@@ -118,7 +116,7 @@ export function LessonEditor({ lesson, viewHref }: LessonEditorProps) {
           </p>
         )}
       </div>
-      <p className="font-mono text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         Dica: cole um link do YouTube ou de qualquer página direto no texto.
         Ctrl+S salva.
       </p>

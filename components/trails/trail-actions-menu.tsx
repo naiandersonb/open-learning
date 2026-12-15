@@ -4,7 +4,6 @@ import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { ConfirmDialog } from "@/components/confirm-dialog"
-import { TitleFormDialog } from "@/components/title-form-dialog"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -13,10 +12,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { deleteTrailAction, updateTrailAction } from "@/lib/trails/actions"
-import { cn } from "@/lib/utils"
+import type { TrailColor } from "@/lib/trails/colors"
+
+import { TrailFormDialog } from "./trail-form-dialog"
 
 type TrailActionsMenuProps = {
-  trail: { id: string; title: string; description: string | null }
+  trail: {
+    id: string
+    title: string
+    description: string | null
+    color: TrailColor
+  }
   className?: string
 }
 
@@ -30,10 +36,10 @@ export function TrailActionsMenu({ trail, className }: TrailActionsMenuProps) {
         <DropdownMenuTrigger
           render={
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon-sm"
               aria-label={`Ações da trilha ${trail.title}`}
-              className={cn("bg-background", className)}
+              className={className}
             />
           }
         >
@@ -53,14 +59,12 @@ export function TrailActionsMenu({ trail, className }: TrailActionsMenuProps) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <TitleFormDialog
+      <TrailFormDialog
         open={dialog === "edit"}
         onOpenChange={closeDialog}
         heading="Editar trilha"
-        titleLabel="Título da trilha"
         submitLabel="Salvar"
-        withDescription
-        defaultValues={trail}
+        trail={trail}
         action={updateTrailAction.bind(null, trail.id)}
       />
       <ConfirmDialog

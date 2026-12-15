@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  moduleEndPercents,
   moduleProgress,
   outlineProgress,
   progressLabel,
@@ -25,6 +26,7 @@ describe("progresso da trilha e do módulo", () => {
     id: "t1",
     title: "Go",
     description: null,
+    color: "neutral",
     modules: [
       {
         id: "m1",
@@ -66,5 +68,22 @@ describe("progresso da trilha e do módulo", () => {
 
   it("formata o rótulo", () => {
     expect(progressLabel(progressOf(1, 4))).toBe("25% concluído")
+  })
+})
+
+describe("moduleEndPercents", () => {
+  const modules = (...lessonCounts: number[]) =>
+    lessonCounts.map((count) => ({
+      lessons: Array.from({ length: count }, () => ({ completed: false })),
+    }))
+
+  it("marca o fim de cada módulo, menos o do último", () => {
+    expect(moduleEndPercents(modules(1, 2, 1))).toEqual([25, 75])
+  })
+
+  it("ignora módulos vazios", () => {
+    expect(moduleEndPercents(modules(0, 2, 0, 2, 0))).toEqual([50])
+    expect(moduleEndPercents(modules(0, 0))).toEqual([])
+    expect(moduleEndPercents([])).toEqual([])
   })
 })

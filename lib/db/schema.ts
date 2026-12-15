@@ -10,6 +10,7 @@ import {
 } from "drizzle-orm/pg-core"
 
 import type { LessonDocument } from "@/lib/lessons/content"
+import { DEFAULT_TRAIL_COLOR, TRAIL_COLORS } from "@/lib/trails/colors"
 
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true })
@@ -28,6 +29,9 @@ export const trails = pgTable(
     ownerId: uuid("owner_id").notNull(),
     title: text("title").notNull(),
     description: text("description"),
+    color: text("color", { enum: TRAIL_COLORS })
+      .notNull()
+      .default(DEFAULT_TRAIL_COLOR),
     ...timestamps,
   },
   (table) => [index("trails_owner_idx").on(table.ownerId)]

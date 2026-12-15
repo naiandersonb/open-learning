@@ -1,28 +1,28 @@
 import "server-only"
 
 import { cache } from "react"
-import { and, asc, count, countDistinct, desc, eq, sql } from "drizzle-orm"
+import { and, asc, desc, eq, sql } from "drizzle-orm"
 
 import { db } from "@/lib/db/client"
 import { lessons, trailModules, trails } from "@/lib/db/schema"
 import type { LessonDocument } from "@/lib/lessons/content"
 
+import type { TrailColor } from "./colors"
 import type { TrailInput } from "./validation"
 
 export type TrailSummary = {
   id: string
   title: string
   description: string | null
-  moduleCount: number
-  lessonCount: number
-  completedLessonCount: number
-  updatedAt: Date
+  color: TrailColor
+  modules: { lessons: { completed: boolean }[] }[]
 }
 
 export type TrailOutline = {
   id: string
   title: string
   description: string | null
+  color: TrailColor
   modules: {
     id: string
     title: string
@@ -40,25 +40,40 @@ export type LessonDetail = {
   trailId: string
 }
 
+const inCourseOrder = {
+  modules: [asc(trailModules.position), asc(trailModules.createdAt)],
+  lessons: [asc(lessons.position), asc(lessons.createdAt)],
+}
+
 export async function listTrailSummaries(
   ownerId: string
 ): Promise<TrailSummary[]> {
-  return db
-    .select({
-      id: trails.id,
-      title: trails.title,
-      description: trails.description,
-      updatedAt: trails.updatedAt,
-      moduleCount: countDistinct(trailModules.id),
-      lessonCount: count(lessons.id),
-      completedLessonCount: count(lessons.completedAt),
-    })
-    .from(trails)
-    .leftJoin(trailModules, eq(trailModules.trailId, trails.id))
-    .leftJoin(lessons, eq(lessons.moduleId, trailModules.id))
-    .where(eq(trails.ownerId, ownerId))
-    .groupBy(trails.id)
-    .orderBy(desc(trails.updatedAt))
+  const rows = await db.query.trails.findMany({
+    columns: { id: true, title: true, description: true, color: true },
+    where: eq(trails.ownerId, ownerId),
+    orderBy: desc(trails.updatedAt),
+    with: {
+      modules: {
+        columns: {},
+        orderBy: inCourseOrder.modules,
+        with: {
+          lessons: {
+            columns: { completedAt: true },
+            orderBy: inCourseOrder.lessons,
+          },
+        },
+      },
+    },
+  })
+
+  return rows.map((trail) => ({
+    ...trail,
+    modules: trail.modules.map((module) => ({
+      lessons: module.lessons.map(({ completedAt }) => ({
+        completed: completedAt !== null,
+      })),
+    })),
+  }))
 }
 
 export const getTrailOutline = cache(async function getTrailOutline(
@@ -66,16 +81,16 @@ export const getTrailOutline = cache(async function getTrailOutline(
   trailId: string
 ): Promise<TrailOutline | null> {
   const trail = await db.query.trails.findFirst({
-    columns: { id: true, title: true, description: true },
+    columns: { id: true, title: true, description: true, color: true },
     where: and(eq(trails.id, trailId), eq(trails.ownerId, ownerId)),
     with: {
       modules: {
         columns: { id: true, title: true },
-        orderBy: [asc(trailModules.position), asc(trailModules.createdAt)],
+        orderBy: inCourseOrder.modules,
         with: {
           lessons: {
             columns: { id: true, title: true, completedAt: true },
-            orderBy: [asc(lessons.position), asc(lessons.createdAt)],
+            orderBy: inCourseOrder.lessons,
           },
         },
       },

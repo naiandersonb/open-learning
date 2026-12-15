@@ -15,9 +15,9 @@ export function TrailProgress({
   return (
     <Progress
       value={progress.percent}
-      className={cn("gap-1.5 [&_[data-slot=progress-track]]:h-1", className)}
+      className={cn("gap-1.5 [&_[data-slot=progress-track]]:h-0.5", className)}
     >
-      <ProgressLabel className="order-last text-xs font-normal tracking-normal text-muted-foreground normal-case">
+      <ProgressLabel className="order-last text-xs">
         {progressLabel(progress)}
       </ProgressLabel>
     </Progress>

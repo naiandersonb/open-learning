@@ -2,10 +2,12 @@
 
 import { PanelLeftIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+
+import { CourseDrawer } from "./course-drawer"
 
 export function CourseShell({
   sidebar,
@@ -16,50 +18,50 @@ export function CourseShell({
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const pathname = usePathname()
-  const [mobileOpenedAt, setMobileOpenedAt] = useState<string | null>(null)
-  const mobileOpen = mobileOpenedAt === pathname
-  const setMobileOpen = (open: boolean) =>
-    setMobileOpenedAt(open ? pathname : null)
+  // Guardar onde abriu faz o drawer fechar sozinho ao navegar.
+  const [drawerOpenedAt, setDrawerOpenedAt] = useState<string | null>(null)
+  const setDrawerOpen = useCallback(
+    (open: boolean) => setDrawerOpenedAt(open ? pathname : null),
+    [pathname]
+  )
 
   return (
     <div className="relative mx-auto flex w-full max-w-frame flex-1 lg:border-x">
       <aside
         id="course-sidebar"
+        inert={!sidebarOpen}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-80 overflow-y-auto border-r bg-sidebar text-sidebar-foreground transition-transform lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100svh-4rem)] lg:translate-x-0",
-          mobileOpen ? "translate-x-0" : "-translate-x-full",
-          !sidebarOpen && "lg:hidden"
+          "sticky top-16 hidden h-[calc(100svh-4rem)] shrink-0 justify-end overflow-hidden transition-[width] duration-500 ease-drawer motion-reduce:transition-none lg:flex",
+          sidebarOpen ? "w-80" : "w-0"
         )}
       >
-        {sidebar}
+        {/* Largura fixa e alinhado à direita: o painel desliza em vez de espremer o texto. */}
+        <div className="h-full w-80 shrink-0 overflow-y-auto border-r bg-sidebar text-sidebar-foreground">
+          <div
+            className={cn(
+              "transition-opacity duration-300 ease-drawer motion-reduce:transition-none",
+              !sidebarOpen && "opacity-0"
+            )}
+          >
+            {sidebar}
+          </div>
+        </div>
       </aside>
-      {mobileOpen && (
-        <div
-          aria-hidden
-          className="fixed inset-0 z-40 bg-black/30 lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
       <div className="min-w-0 flex-1">
         <div className="sticky top-16 z-30 flex h-14 items-center border-b bg-background px-4 sm:px-6 lg:px-10">
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-controls="course-sidebar"
-            aria-expanded={mobileOpen}
-            aria-label="Mostrar ou ocultar o conteúdo da trilha"
-            className="lg:hidden"
-            onClick={() => setMobileOpen(!mobileOpen)}
+          <CourseDrawer
+            open={drawerOpenedAt === pathname}
+            onOpenChange={setDrawerOpen}
           >
-            <PanelLeftIcon />
-          </Button>
+            {sidebar}
+          </CourseDrawer>
           <Button
             variant="outline"
             size="icon-sm"
             aria-controls="course-sidebar"
             aria-expanded={sidebarOpen}
             aria-label="Mostrar ou ocultar o conteúdo da trilha"
-            className="hidden lg:inline-flex"
+            className="hidden aria-expanded:not-hover:bg-transparent lg:inline-flex"
             onClick={() => setSidebarOpen((open) => !open)}
           >
             <PanelLeftIcon />

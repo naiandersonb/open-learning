@@ -20,9 +20,7 @@ export default async function EditLessonPage({
 
   return (
     <main className="max-w-5xl px-6 pt-10 pb-20 sm:px-10">
-      <p className="mb-6 font-mono text-xs tracking-widest text-muted-foreground uppercase">
-        {lesson.moduleTitle}
-      </p>
+      <p className="mb-6 text-sm text-muted-foreground">{lesson.moduleTitle}</p>
       <LessonEditor
         lesson={lesson}
         viewHref={`/trilhas/${trailId}/aulas/${lesson.id}`}

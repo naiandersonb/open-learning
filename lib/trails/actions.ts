@@ -44,7 +44,7 @@ export async function createTrailAction(
   formData: FormData
 ): Promise<FormState> {
   const user = await requireUser()
-  const values = formValues(formData, ["title", "description"])
+  const values = formValues(formData, ["title", "description", "color"])
   const parsed = trailInputSchema.safeParse(values)
   if (!parsed.success) return invalidFormState(parsed.error, values)
 
@@ -65,7 +65,7 @@ export async function updateTrailAction(
 ): Promise<FormState> {
   const user = await requireUser()
   const id = parseId(trailId)
-  const values = formValues(formData, ["title", "description"])
+  const values = formValues(formData, ["title", "description", "color"])
   const parsed = trailInputSchema.safeParse(values)
   if (!parsed.success) return invalidFormState(parsed.error, values)
 

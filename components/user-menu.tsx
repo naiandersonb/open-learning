@@ -4,7 +4,6 @@ import { LogOutIcon } from "lucide-react"
 import { useTransition } from "react"
 
 import { signOutAction } from "@/app/login/actions"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { trailMonogram } from "@/lib/trails/cover"
+import { UserAvatar } from "@/components/user-avatar"
 
 export function UserMenu({ name, email }: { name: string; email: string }) {
   const [isSigningOut, startSignOut] = useTransition()
@@ -23,13 +22,9 @@ export function UserMenu({ name, email }: { name: string; email: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Abrir menu da conta"
-        className="outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        <Avatar className="size-9 after:hidden">
-          <AvatarFallback className="bg-primary font-mono text-xs text-primary-foreground">
-            {trailMonogram(name || email)}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar name={name || email} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuGroup>

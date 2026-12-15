@@ -15,16 +15,14 @@ export default async function LoginPage() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="border-b">
-        <div className="mx-auto flex h-16 max-w-frame items-center justify-between px-4 sm:px-6">
-          <BrandMark />
-          <ThemeToggle />
-        </div>
+      <header className="flex h-16 items-center justify-between border-b px-4 sm:px-6">
+        <BrandMark />
+        <ThemeToggle />
       </header>
-      <main className="mx-auto grid w-full max-w-frame flex-1 border-x lg:grid-cols-2">
+      <main className="grid flex-1 lg:grid-cols-2">
         <LoginIllustration />
         <div className="flex items-center px-6 py-16 sm:px-14">
-          <div className="w-full max-w-md">
+          <div className="mx-auto w-full max-w-md">
             <LoginForm />
           </div>
         </div>

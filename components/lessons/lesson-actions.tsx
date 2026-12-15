@@ -7,6 +7,7 @@ import { useState } from "react"
 import { ConfirmDialog } from "@/components/confirm-dialog"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { deleteLessonAction } from "@/lib/trails/actions"
+import { cn } from "@/lib/utils"
 
 export function LessonActions({
   lesson,
@@ -21,7 +22,7 @@ export function LessonActions({
     <div className="flex gap-2">
       <Link
         href={editHref}
-        className={buttonVariants({ variant: "outline", size: "sm" })}
+        className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
       >
         <PencilIcon data-icon="inline-start" />
         Editar

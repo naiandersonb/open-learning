@@ -6,6 +6,17 @@ export function flattenLessons(outline: TrailOutline): LessonLink[] {
   return outline.modules.flatMap((module) => module.lessons)
 }
 
+/** Primeira aula ainda não concluída, na ordem da trilha. */
+export function nextLesson<Lesson extends { completed: boolean }>(
+  modules: { lessons: Lesson[] }[]
+): Lesson | null {
+  return (
+    modules
+      .flatMap((module) => module.lessons)
+      .find((lesson) => !lesson.completed) ?? null
+  )
+}
+
 export function adjacentLessons(outline: TrailOutline, lessonId: string) {
   const lessons = flattenLessons(outline)
   const index = lessons.findIndex((lesson) => lesson.id === lessonId)

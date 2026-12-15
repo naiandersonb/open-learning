@@ -30,12 +30,10 @@ function SignInForm({ onSwitch }: { onSwitch: () => void }) {
   return (
     <form action={formAction} noValidate className="grid gap-6">
       <div className="grid gap-1">
-        <h1 className="font-heading text-5xl leading-tight font-medium tracking-[-0.04em]">
+        <h1 className="font-heading text-3xl font-semibold tracking-tight">
           Entrar
         </h1>
-        <p className="font-heading text-3xl leading-tight font-medium tracking-[-0.03em] text-soft-foreground">
-          Acesse suas trilhas de estudo.
-        </p>
+        <p className="text-muted-foreground">Acesse suas trilhas de estudo.</p>
       </div>
       <FormField
         label="E-mail"
@@ -63,7 +61,7 @@ function SignInForm({ onSwitch }: { onSwitch: () => void }) {
         <button
           type="button"
           onClick={onSwitch}
-          className="font-medium text-foreground underline decoration-(--link-underline) underline-offset-4 hover:text-muted-foreground"
+          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-muted-foreground"
         >
           Criar conta
         </button>
@@ -81,12 +79,10 @@ function SignUpForm({ onSwitch }: { onSwitch: () => void }) {
   return (
     <form action={formAction} noValidate className="grid gap-6">
       <div className="grid gap-1">
-        <h1 className="font-heading text-5xl leading-tight font-medium tracking-[-0.04em]">
+        <h1 className="font-heading text-3xl font-semibold tracking-tight">
           Criar conta
         </h1>
-        <p className="font-heading text-3xl leading-tight font-medium tracking-[-0.03em] text-soft-foreground">
-          Seu espaço pessoal de estudos.
-        </p>
+        <p className="text-muted-foreground">Seu espaço pessoal de estudos.</p>
       </div>
       <FormField
         label="Nome"
@@ -123,7 +119,7 @@ function SignUpForm({ onSwitch }: { onSwitch: () => void }) {
         <button
           type="button"
           onClick={onSwitch}
-          className="font-medium text-foreground underline decoration-(--link-underline) underline-offset-4 hover:text-muted-foreground"
+          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-muted-foreground"
         >
           Entrar
         </button>

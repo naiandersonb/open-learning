@@ -1,12 +1,15 @@
 import type { Metadata } from "next"
-import { ChevronRightIcon, LayersIcon } from "lucide-react"
-import Link from "next/link"
+import { LayersIcon } from "lucide-react"
 import { notFound } from "next/navigation"
 
+import { LessonRow } from "@/components/course/lesson-row"
+import { ModuleHoverHighlight } from "@/components/course/module-hover-highlight"
 import { NewModuleButton } from "@/components/course/new-module-button"
+import { ModuleRing } from "@/components/trails/module-ring"
+import { ProgressRings } from "@/components/trails/progress-rings"
 import { requireUser } from "@/lib/auth/session"
-import { lessonCountLabel, moduleCountLabel } from "@/lib/trails/labels"
-import { flattenLessons } from "@/lib/trails/navigation"
+import { completedLessonsLabel } from "@/lib/trails/labels"
+import { moduleProgress, outlineProgress } from "@/lib/trails/progress"
 import { getTrailOutline } from "@/lib/trails/repository"
 
 export async function generateMetadata({
@@ -26,32 +29,39 @@ export default async function TrailPage({
   const outline = await getTrailOutline(user.id, trailId)
   if (!outline) notFound()
 
+  const progress = outlineProgress(outline)
+
   return (
     <main className="pb-20">
-      <header className="grid gap-4 border-b px-6 pt-12 pb-10 sm:px-10">
-        <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-          Trilha · {moduleCountLabel(outline.modules.length)} ·{" "}
-          {lessonCountLabel(flattenLessons(outline).length)}
-        </p>
-        <h1 className="max-w-3xl font-heading text-4xl leading-tight font-medium tracking-[-0.04em] sm:text-5xl">
-          {outline.title}
+      <header className="relative flex min-h-94 flex-wrap-reverse overflow-hidden border-b bg-card">
+        <div className="flex min-w-0 flex-[1_1_20rem] flex-col justify-end gap-3 p-6 sm:p-10">
+          <h1 className="font-heading text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance wrap-anywhere">
+            {outline.title}
+          </h1>
           {outline.description && (
-            <>
-              .{" "}
-              <span className="text-soft-foreground">
-                {outline.description}
-              </span>
-            </>
+            <p className="max-w-100 text-muted-foreground">
+              {outline.description}
+            </p>
           )}
-        </h1>
+          <p className="text-sm font-medium">
+            {completedLessonsLabel(progress)}
+            {progress.total > 0 &&
+              (progress.total === 1 ? " concluída" : " concluídas")}
+          </p>
+        </div>
+        <ProgressRings
+          modules={outline.modules}
+          className="-mt-1 -mr-1 ml-auto w-89 max-w-full self-end"
+        />
+        <ModuleHoverHighlight moduleIds={outline.modules.map(({ id }) => id)} />
       </header>
 
       {outline.modules.length === 0 ? (
         <section className="flex flex-col items-start gap-4 border-b px-6 py-14 sm:px-10">
-          <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-seafoam text-ink">
+          <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">
             <LayersIcon />
           </span>
-          <h2 className="font-heading text-2xl font-medium tracking-tight">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight">
             Comece pelo primeiro módulo
           </h2>
           <p className="max-w-sm text-sm text-muted-foreground">
@@ -63,39 +73,24 @@ export default async function TrailPage({
       ) : (
         <ol>
           {outline.modules.map((module, index) => (
-            <li key={module.id} className="border-b">
-              <div className="flex items-center gap-4 border-b bg-accent px-6 py-5 sm:px-10">
-                <span
-                  aria-hidden
-                  className={`grid size-9 shrink-0 -rotate-6 place-items-center border-2 border-ink font-mono text-sm text-ink ${MODULE_TILES[index % MODULE_TILES.length]}`}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h2 className="flex-1 font-heading text-xl font-medium tracking-tight sm:text-2xl">
+            <li key={module.id} data-module={module.id} className="border-b">
+              <div className="flex items-center gap-4 border-b bg-primary/10 py-3 pr-6 pl-4 sm:pr-10 sm:pl-8">
+                <ModuleRing number={index + 1} module={module} />
+                <h2 className="min-w-0 flex-1 font-heading text-lg leading-snug font-semibold tracking-tight wrap-anywhere">
                   {module.title}
                 </h2>
-                <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                  {lessonCountLabel(module.lessons.length)}
+                <span className="shrink-0 text-sm font-medium">
+                  {completedLessonsLabel(moduleProgress(module))}
                 </span>
               </div>
               {module.lessons.length > 0 ? (
                 <ul className="divide-y">
-                  {module.lessons.map((lesson, lessonIndex) => (
+                  {module.lessons.map((lesson) => (
                     <li key={lesson.id}>
-                      <Link
+                      <LessonRow
                         href={`/trilhas/${outline.id}/aulas/${lesson.id}`}
-                        className="flex items-center gap-4 px-6 py-3.5 text-[15px] hover:bg-accent sm:px-10"
-                      >
-                        <span className="w-9 font-mono text-xs text-muted-foreground">
-                          {index + 1}.{lessonIndex + 1}
-                        </span>
-                        <span className="flex-1">{lesson.title}</span>
-                        <LessonStateChip completed={lesson.completed} />
-                        <ChevronRightIcon
-                          className="size-4 text-muted-foreground"
-                          aria-hidden
-                        />
-                      </Link>
+                        lesson={lesson}
+                      />
                     </li>
                   ))}
                 </ul>
@@ -109,19 +104,5 @@ export default async function TrailPage({
         </ol>
       )}
     </main>
-  )
-}
-
-const MODULE_TILES = ["bg-seafoam", "bg-teal", "bg-pencil", "bg-mist"] as const
-
-function LessonStateChip({ completed }: { completed: boolean }) {
-  return completed ? (
-    <span className="border border-state-done bg-state-done px-2 py-0.5 font-mono text-[11px] tracking-wider text-on-state uppercase">
-      concluída
-    </span>
-  ) : (
-    <span className="border px-2 py-0.5 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-      a fazer
-    </span>
   )
 }

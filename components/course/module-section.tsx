@@ -33,6 +33,8 @@ import { moduleProgress } from "@/lib/trails/progress"
 import type { TrailOutline } from "@/lib/trails/repository"
 import { cn } from "@/lib/utils"
 
+import { LessonStateIcon } from "./lesson-state-icon"
+
 type ModuleSectionProps = {
   trailId: string
   module: TrailOutline["modules"][number]
@@ -60,17 +62,18 @@ export function ModuleSection({
     <Collapsible
       open={open || containsActive}
       onOpenChange={setOpen}
+      data-module={module.id}
       className="border-b"
     >
       <div className="flex items-center gap-1 pr-3">
-        <CollapsibleTrigger className="group/trigger flex min-w-0 flex-1 items-center justify-between gap-2 py-3.5 pl-6 text-left text-[15px] font-medium outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+        <CollapsibleTrigger className="group/trigger flex min-w-0 flex-1 items-center justify-between gap-2 py-3.5 pl-6 text-left text-sm font-semibold outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
           <span className="truncate">{module.title}</span>
           <span className="sr-only">
             {`, ${progress.completed} de ${progress.total} aulas concluídas`}
           </span>
           <span
             aria-hidden
-            className="ml-auto shrink-0 font-mono text-xs font-normal text-muted-foreground tabular-nums"
+            className="ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums"
           >
             {progress.completed}/{progress.total}
           </span>
@@ -108,7 +111,7 @@ export function ModuleSection({
         </DropdownMenu>
       </div>
       <CollapsibleContent>
-        <ul className="grid pb-3">
+        <ul className="grid grid-cols-1 pb-3">
           {module.lessons.map((lesson) => {
             const active = lesson.id === activeLessonId
             return (
@@ -117,27 +120,22 @@ export function ModuleSection({
                   href={`/trilhas/${trailId}/aulas/${lesson.id}`}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-2.5 py-2 pr-6 pl-10 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                    "flex items-center gap-2.5 py-2 pr-4.5 pl-9 text-sm transition-colors hover:bg-accent",
                     active &&
-                      "bg-accent font-medium text-foreground shadow-[inset_3px_0_0_var(--progress)]"
+                      "bg-primary/10 font-semibold shadow-[inset_3px_0_0_var(--primary)]"
                   )}
                 >
                   <span className="truncate">{lesson.title}</span>
-                  {lesson.completed ? (
+                  {lesson.completed && (
                     <>
                       {" "}
                       <span className="sr-only">(concluída)</span>
-                      <span
-                        className="ml-auto size-2.5 shrink-0 border border-foreground bg-state-done"
-                        aria-hidden
-                      />
                     </>
-                  ) : (
-                    <span
-                      className="ml-auto size-2.5 shrink-0 border border-border"
-                      aria-hidden
-                    />
                   )}
+                  <LessonStateIcon
+                    completed={lesson.completed}
+                    className="ml-auto"
+                  />
                 </Link>
               </li>
             )
@@ -146,9 +144,9 @@ export function ModuleSection({
             <button
               type="button"
               onClick={() => setDialog("lesson")}
-              className="flex w-full items-center gap-2.5 py-2 pr-6 pl-10 text-sm font-medium text-foreground hover:bg-accent"
+              className="flex w-full items-center gap-1.5 py-2 pr-4.5 pl-9 text-sm font-semibold text-primary-text hover:bg-accent"
             >
-              <PlusIcon className="size-4" aria-hidden />
+              <PlusIcon className="size-3.5" aria-hidden />
               Nova aula
             </button>
           </li>
@@ -169,7 +167,7 @@ export function ModuleSection({
         heading="Renomear módulo"
         titleLabel="Título do módulo"
         submitLabel="Salvar"
-        defaultValues={{ title: module.title }}
+        defaultTitle={module.title}
         action={renameModuleAction.bind(null, module.id)}
       />
       <ConfirmDialog

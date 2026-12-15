@@ -47,11 +47,11 @@ export default async function LessonPage({ params }: LessonPageProps) {
       <main className="min-w-0 flex-1 pb-20 xl:border-r">
         <article className="grid">
           <header className="grid gap-4 border-b px-6 pt-12 pb-8 sm:px-10">
-            <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+            <p className="text-sm text-muted-foreground">
               {lesson.moduleTitle}
             </p>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h1 className="font-heading text-4xl leading-tight font-medium tracking-[-0.04em] sm:text-5xl">
+              <h1 className="font-heading text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
                 {lesson.title}
               </h1>
               <LessonActions
@@ -67,10 +67,10 @@ export default async function LessonPage({ params }: LessonPageProps) {
             </div>
           ) : (
             <section className="flex flex-col items-start gap-4 px-6 py-14 sm:px-10">
-              <span className="grid size-12 -rotate-6 place-items-center border-2 border-ink bg-seafoam text-ink">
+              <span className="grid size-12 place-items-center rounded-md bg-primary text-primary-foreground">
                 <FilePenLineIcon aria-hidden />
               </span>
-              <h2 className="font-heading text-2xl font-medium tracking-tight">
+              <h2 className="font-heading text-2xl font-semibold tracking-tight">
                 Aula sem conteúdo
               </h2>
               <p className="max-w-sm text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 href={`${lessonPath}/${previous.id}`}
                 className="grid gap-1.5 border-r px-6 py-6 hover:bg-accent sm:px-10"
               >
-                <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   <ArrowLeftIcon className="size-3" aria-hidden /> Anterior
                 </span>
                 <span className="text-lg font-medium">{previous.title}</span>
@@ -116,7 +116,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
                 href={`${lessonPath}/${next.id}`}
                 className="col-start-2 grid justify-items-end gap-1.5 px-6 py-6 text-right hover:bg-accent sm:px-10"
               >
-                <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   Próxima <ArrowRightIcon className="size-3" aria-hidden />
                 </span>
                 <span className="text-lg font-medium">{next.title}</span>

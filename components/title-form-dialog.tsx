@@ -4,6 +4,7 @@ import { useActionState, useEffect } from "react"
 
 import { FormField } from "@/components/form-field"
 import { FormMessage } from "@/components/form-message"
+import { useTrailColor } from "@/components/trails/trail-color-scope"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -21,7 +22,7 @@ export type FormAction = (
   formData: FormData
 ) => Promise<FormState>
 
-type TitleFormDialogProps = {
+export type TitleFormDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   heading: string
@@ -29,14 +30,18 @@ type TitleFormDialogProps = {
   titleLabel: string
   submitLabel: string
   action: FormAction
-  defaultValues?: { title?: string; description?: string | null }
-  withDescription?: boolean
+  defaultTitle?: string
+  renderFields?: (state: FormState) => React.ReactNode
 }
 
 export function TitleFormDialog(props: TitleFormDialogProps) {
+  const trailColor = useTrailColor()
+
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
-      <DialogContent>{props.open && <TitleForm {...props} />}</DialogContent>
+      <DialogContent data-trail-color={trailColor}>
+        {props.open && <TitleForm {...props} />}
+      </DialogContent>
     </Dialog>
   )
 }
@@ -48,8 +53,8 @@ function TitleForm({
   titleLabel,
   submitLabel,
   action,
-  defaultValues,
-  withDescription,
+  defaultTitle,
+  renderFields,
 }: TitleFormDialogProps) {
   const [state, formAction, isPending] = useActionState(
     action,
@@ -72,22 +77,10 @@ function TitleForm({
         required
         autoFocus
         maxLength={120}
-        defaultValue={state.values?.title ?? defaultValues?.title}
+        defaultValue={state.values?.title ?? defaultTitle}
         error={state.fieldErrors?.title}
       />
-      {withDescription && (
-        <FormField
-          multiline
-          label="Descrição (opcional)"
-          name="description"
-          rows={3}
-          maxLength={500}
-          defaultValue={
-            state.values?.description ?? defaultValues?.description ?? ""
-          }
-          error={state.fieldErrors?.description}
-        />
-      )}
+      {renderFields?.(state)}
       <FormMessage state={state} />
       <DialogFooter>
         <DialogClose render={<Button type="button" variant="outline" />}>

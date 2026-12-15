@@ -1,0 +1,1 @@
+ALTER TABLE "trails" ADD COLUMN "color" text DEFAULT 'neutral' NOT NULL;
