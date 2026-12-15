@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { describeAuthFailure } from "./errors"
+import { describeAuthFailure, describeGoogleCallbackError } from "./errors"
 
 describe("describeAuthFailure", () => {
   it.each([
@@ -22,5 +22,18 @@ describe("describeAuthFailure", () => {
     ],
   ])("traduz %o", (failure, message) => {
     expect(describeAuthFailure(failure)).toBe(message)
+  })
+})
+
+describe("describeGoogleCallbackError", () => {
+  it.each([
+    ["access_denied", "O login com o Google foi cancelado."],
+    [
+      "account_not_linked",
+      "Já existe uma conta com este e-mail. Entre com e-mail e senha.",
+    ],
+    ["qualquer_outro", "Não foi possível entrar com o Google. Tente de novo."],
+  ])("traduz %s", (code, message) => {
+    expect(describeGoogleCallbackError(code)).toBe(message)
   })
 })

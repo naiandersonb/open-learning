@@ -7,6 +7,7 @@ import { LoginForm } from "./login-form"
 
 const actions = vi.hoisted(() => ({
   signInAction: vi.fn(),
+  signInWithGoogleAction: vi.fn(),
   signUpAction: vi.fn(),
   signOutAction: vi.fn(),
 }))
@@ -71,5 +72,23 @@ describe("LoginForm", () => {
       screen.getByRole("heading", { name: "Criar conta" })
     ).toBeInTheDocument()
     expect(screen.getByLabelText("Nome")).toBeInTheDocument()
+  })
+
+  it("oferece o Google ao entrar e ao criar conta", async () => {
+    const user = userEvent.setup()
+    render(<LoginForm />)
+    const google = { name: "Continuar com Google" }
+
+    expect(screen.getByRole("button", google)).toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Criar conta" }))
+    expect(screen.getByRole("button", google)).toBeInTheDocument()
+  })
+
+  it("mostra o erro devolvido pelo Google", () => {
+    render(<LoginForm googleError="O login com o Google foi cancelado." />)
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "O login com o Google foi cancelado."
+    )
   })
 })

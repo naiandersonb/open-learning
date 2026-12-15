@@ -8,20 +8,36 @@ import { Button } from "@/components/ui/button"
 import { initialFormState } from "@/lib/form-state"
 
 import { signInAction, signUpAction } from "./actions"
+import { GoogleSignIn } from "./google-sign-in"
 
 type Mode = "sign-in" | "sign-up"
 
-export function LoginForm() {
+export function LoginForm({ googleError }: { googleError?: string }) {
   const [mode, setMode] = useState<Mode>("sign-in")
+  const isSignIn = mode === "sign-in"
 
-  return mode === "sign-in" ? (
-    <SignInForm onSwitch={() => setMode("sign-up")} />
-  ) : (
-    <SignUpForm onSwitch={() => setMode("sign-in")} />
+  return (
+    <div className="grid gap-6">
+      {isSignIn ? <SignInForm /> : <SignUpForm />}
+      <div className="flex items-center gap-3 text-sm text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+        ou
+      </div>
+      <GoogleSignIn callbackError={googleError} />
+      <p className="border-t pt-5 text-sm text-muted-foreground">
+        {isSignIn ? "Ainda não tem conta?" : "Já tem conta?"}{" "}
+        <button
+          type="button"
+          onClick={() => setMode(isSignIn ? "sign-up" : "sign-in")}
+          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-muted-foreground"
+        >
+          {isSignIn ? "Criar conta" : "Entrar"}
+        </button>
+      </p>
+    </div>
   )
 }
 
-function SignInForm({ onSwitch }: { onSwitch: () => void }) {
+function SignInForm() {
   const [state, formAction, isPending] = useActionState(
     signInAction,
     initialFormState
@@ -56,21 +72,11 @@ function SignInForm({ onSwitch }: { onSwitch: () => void }) {
       <Button type="submit" disabled={isPending} className="w-full">
         {isPending ? "Entrando…" : "Entrar"}
       </Button>
-      <p className="border-t pt-5 text-sm text-muted-foreground">
-        Ainda não tem conta?{" "}
-        <button
-          type="button"
-          onClick={onSwitch}
-          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-muted-foreground"
-        >
-          Criar conta
-        </button>
-      </p>
     </form>
   )
 }
 
-function SignUpForm({ onSwitch }: { onSwitch: () => void }) {
+function SignUpForm() {
   const [state, formAction, isPending] = useActionState(
     signUpAction,
     initialFormState
@@ -114,16 +120,6 @@ function SignUpForm({ onSwitch }: { onSwitch: () => void }) {
       <Button type="submit" disabled={isPending} className="w-full">
         {isPending ? "Criando conta…" : "Criar conta"}
       </Button>
-      <p className="border-t pt-5 text-sm text-muted-foreground">
-        Já tem conta?{" "}
-        <button
-          type="button"
-          onClick={onSwitch}
-          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-muted-foreground"
-        >
-          Entrar
-        </button>
-      </p>
     </form>
   )
 }

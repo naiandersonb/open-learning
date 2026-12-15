@@ -74,7 +74,7 @@ Login
 
 **Propósito:** permitir acesso ao espaço pessoal de estudos.
 
-**Componentes:** campo de e-mail ou identificador, campo de senha, botão **Entrar** e mensagens de validação ou erro.
+**Componentes:** campo de e-mail ou identificador, campo de senha, botão **Entrar**, botão **Continuar com Google** e mensagens de validação ou erro.
 
 **Estados:** padrão; campos inválidos; envio em andamento; credenciais recusadas ou falha de acesso.
 

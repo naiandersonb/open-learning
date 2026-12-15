@@ -26,6 +26,10 @@ npm run db:migrate
 npm run dev
 ```
 
+### Login com o Google
+
+O provedor fica em **Auth** no console do Neon, por branch. As credenciais compartilhadas do Neon servem só para desenvolvimento; em produção, cadastre ali o Client ID e o Client Secret de um app seu no Google Cloud. O domínio publicado também precisa estar nos domínios confiáveis da branch.
+
 ## Scripts
 
 | Comando | O que faz |
@@ -38,7 +42,7 @@ npm run dev
 
 ## Estrutura
 
-- `app/login`: login e criação de conta.
+- `app/login`: login e criação de conta, por e-mail e senha ou com o Google.
 - `app/(app)/page.tsx`: Minhas trilhas.
 - `app/(app)/trilhas/[trailId]`: página da trilha, com barra lateral de módulos e aulas.
 - `app/(app)/trilhas/[trailId]/aulas/[lessonId]`: leitura da aula e, em `/editar`, o editor.
